@@ -1,0 +1,18 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":58536,"proto":"grb/1","tier_default":2,"token":"55cfe1a96f65ae1679ccd0cb86a548bf433994c8bd40c965"}
+PHASE8A_RESULT=PASS | {"agents":10,"attack_directions_reversed":true,"bounded":true,"deterministic":true,"fixed_tick_hz":60,"historical_rosters_unchanged":true,"moved_agents":10,"possession_switches":3,"result":"PASS","ticks":3600,"unique_players":10,"valid_ball_owner":true}
+
+
+
+=== STDERR ===
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

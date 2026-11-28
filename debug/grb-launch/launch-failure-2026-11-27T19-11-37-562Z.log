@@ -1,0 +1,22 @@
+Failure: Godot exited (code 1) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":52656,"proto":"grb/1","tier_default":2,"token":"8b71780d085e4b7c187cd99d490672eb97631961328a9945"}
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Invalid access to property or key 'tick_index' on a base object of type 'previously freed'.
+   at: run_validation (res://game/realtime/phase8c_validator.gd:145)
+   GDScript backtrace (most recent call first):
+       [0] run_validation (res://game/realtime/phase8c_validator.gd:145)
+       [1] _discard_world (res://game/realtime/phase8c_validator.gd:395)
+WARNING: 96 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

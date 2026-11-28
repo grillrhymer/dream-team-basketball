@@ -1,0 +1,58 @@
+Failure: Godot exited (code 0) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+PHASE 4A VALIDATION STARTED
+GDRB_READY:{"input_mode":"synthetic","port":55516,"proto":"grb/1","tier_default":1,"token":"8b46057c6f643232ffbcee222e9a8dbbb69a7d6959341415"}
+initialization_flow=0
+initialization=true
+opening_pregame_rejections=true
+opening_jump_clock_contract=true
+clock_advance_stop=true
+inbound_starts_live_clock=true
+opening_and_clocks=true
+shot_clock_resets=true
+shot_clock_expiration_restart=true
+made_basket_restart=true
+short_period_clock_interaction=true
+shot_clock_and_restarts=true
+free_throw_sequence_progression=true
+made_free_throw_authoritative_score_restart=true
+free_throws=true
+timeout_request_resume=true
+timeout_restart_preserved=true
+timeout_inventory_rejection=true
+timeouts=true
+regulation_endings=true
+unlimited_overtime_beyond_three=true
+reference_three_ot_adjustment=true
+invalid_overtime_policy_rejected=true
+overtime_fouls_timeouts=true
+periods_and_overtime=true
+controlled_transition_determinism=true
+final_state_is_immutable=true
+final_and_determinism=true
+phase4a_result=FAIL
+PHASE 4A RESULT: FAIL
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Invalid access of index '0' on a base object of type: 'Array[String]'.
+   at: _test_fouls_and_substitutions (res://game/game_phase4a_validator.gd:265)
+   GDScript backtrace (most recent call first):
+       [0] _test_fouls_and_substitutions (res://game/game_phase4a_validator.gd:265)
+       [1] _ready (res://game/game_phase4a_validator.gd:43)
+ERROR: PHASE 4A RESULT: FAIL
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://game/game_phase4a_validator.gd:657)
+       [1] _ready (res://game/game_phase4a_validator.gd:53)
+WARNING: 34 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

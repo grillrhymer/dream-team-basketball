@@ -1,0 +1,127 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+PHASE 4A VALIDATION STARTED
+GDRB_READY:{"input_mode":"synthetic","port":55563,"proto":"grb/1","tier_default":1,"token":"f4dacecc16ca6cd97f83a63d76d9119e5685c9d77c399a2f"}
+phase4a_result=FAIL
+PHASE 4A RESULT: FAIL
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Parse Error: Identifier "team_code" not declared in the current scope.
+   at: GDScript::reload (res://game/rules_service.gd:587)
+SCRIPT ERROR: Parse Error: Identifier "team_code" not declared in the current scope.
+   at: GDScript::reload (res://game/rules_service.gd:592)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://game/game_phase4a_validator.gd:0)
+ERROR: Failed to load script "res://game/game_phase4a_validator.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_initialization (res://game/game_phase4a_validator.gd:60)
+       [2] _ready (res://game/game_phase4a_validator.gd:43)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: _test_initialization (res://game/game_phase4a_validator.gd:61)
+   GDScript backtrace (most recent call first):
+       [0] _test_initialization (res://game/game_phase4a_validator.gd:61)
+       [1] _ready (res://game/game_phase4a_validator.gd:43)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_opening_and_clocks (res://game/game_phase4a_validator.gd:84)
+       [2] _ready (res://game/game_phase4a_validator.gd:44)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: _test_opening_and_clocks (res://game/game_phase4a_validator.gd:85)
+   GDScript backtrace (most recent call first):
+       [0] _test_opening_and_clocks (res://game/game_phase4a_validator.gd:85)
+       [1] _ready (res://game/game_phase4a_validator.gd:44)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_shot_clock_and_restarts (res://game/game_phase4a_validator.gd:141)
+       [2] _ready (res://game/game_phase4a_validator.gd:45)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: _test_shot_clock_and_restarts (res://game/game_phase4a_validator.gd:142)
+   GDScript backtrace (most recent call first):
+       [0] _test_shot_clock_and_restarts (res://game/game_phase4a_validator.gd:142)
+       [1] _ready (res://game/game_phase4a_validator.gd:45)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_fouls_and_substitutions (res://game/game_phase4a_validator.gd:223)
+       [2] _ready (res://game/game_phase4a_validator.gd:46)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: _test_fouls_and_substitutions (res://game/game_phase4a_validator.gd:224)
+   GDScript backtrace (most recent call first):
+       [0] _test_fouls_and_substitutions (res://game/game_phase4a_validator.gd:224)
+       [1] _ready (res://game/game_phase4a_validator.gd:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_free_throws (res://game/game_phase4a_validator.gd:313)
+       [2] _ready (res://game/game_phase4a_validator.gd:47)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: _test_free_throws (res://game/game_phase4a_validator.gd:314)
+   GDScript backtrace (most recent call first):
+       [0] _test_free_throws (res://game/game_phase4a_validator.gd:314)
+       [1] _ready (res://game/game_phase4a_validator.gd:47)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_timeouts (res://game/game_phase4a_validator.gd:382)
+       [2] _ready (res://game/game_phase4a_validator.gd:48)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: _test_timeouts (res://game/game_phase4a_validator.gd:383)
+   GDScript backtrace (most recent call first):
+       [0] _test_timeouts (res://game/game_phase4a_validator.gd:383)
+       [1] _ready (res://game/game_phase4a_validator.gd:48)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_periods_and_overtime (res://game/game_phase4a_validator.gd:442)
+       [2] _ready (res://game/game_phase4a_validator.gd:49)
+SCRIPT ERROR: Invalid access to property or key 'rules' on a base object of type 'Nil'.
+   at: _test_periods_and_overtime (res://game/game_phase4a_validator.gd:443)
+   GDScript backtrace (most recent call first):
+       [0] _test_periods_and_overtime (res://game/game_phase4a_validator.gd:443)
+       [1] _ready (res://game/game_phase4a_validator.gd:49)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_final_and_determinism (res://game/game_phase4a_validator.gd:567)
+       [2] _ready (res://game/game_phase4a_validator.gd:50)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _new_game (res://game/game_phase4a_validator.gd:615)
+   GDScript backtrace (most recent call first):
+       [0] _new_game (res://game/game_phase4a_validator.gd:615)
+       [1] _test_final_and_determinism (res://game/game_phase4a_validator.gd:568)
+       [2] _ready (res://game/game_phase4a_validator.gd:50)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: _test_final_and_determinism (res://game/game_phase4a_validator.gd:569)
+   GDScript backtrace (most recent call first):
+       [0] _test_final_and_determinism (res://game/game_phase4a_validator.gd:569)
+       [1] _ready (res://game/game_phase4a_validator.gd:50)
+ERROR: PHASE 4A RESULT: FAIL
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://game/game_phase4a_validator.gd:681)
+       [1] _ready (res://game/game_phase4a_validator.gd:56)
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

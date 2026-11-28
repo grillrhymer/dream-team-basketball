@@ -1,0 +1,20 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":62653,"proto":"grb/1","tier_default":2,"token":"fc95d966309b90d00143c2703bbcd28ae54a8add5aa70e0d"}
+PHASE7B_VALIDATION=FAIL | Long-name or missing-jersey presentation fallback failed.
+
+
+
+=== STDERR ===
+ERROR: Phase 7B validation failed: Long-name or missing-jersey presentation fallback failed.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://game/presentation/phase7b_validator.gd:477)
+       [1] _run_validation (res://game/presentation/phase7b_validator.gd:135)
+       [2] _validate_long_name_fallback (res://game/presentation/phase7b_validator.gd:239)
+
+

@@ -1,0 +1,19 @@
+Failure: Godot exited (code null) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":54783,"proto":"grb/1","tier_default":2,"token":"e64f1ad7501ba912a5bc68be4e838ff24ac6a505511a7480"}
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://game/realtime/real_time_court_world.gd".
+   at: GDScript::reload (res://game/realtime/phase8e4_validator.gd:6)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://game/realtime/real_time_court_world.gd".
+   at: GDScript::reload (res://game/realtime/phase8e4_validator.gd:6)
+ERROR: Failed to load script "res://game/realtime/phase8e4_validator.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+
+

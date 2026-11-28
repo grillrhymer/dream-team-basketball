@@ -1,0 +1,27 @@
+Failure: Godot exited (code null) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":59996,"proto":"grb/1","tier_default":3,"token":"b144a8db0725a1c8e52982f2f092a4b3718a6a6eb6d11293"}
+
+
+
+=== STDERR ===
+ERROR: Invalid named index 'var' for base type Object
+   at: execute (core/math/expression.cpp:1504)
+   GDScript backtrace (most recent call first):
+       [0] _cmd_eval (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:993)
+       [1] _execute (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:442)
+       [2] _dispatch (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:391)
+       [3] _process (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:347)
+ERROR: Invalid named index 'Phase8E2Validator' for base type Object
+   at: execute (core/math/expression.cpp:1504)
+   GDScript backtrace (most recent call first):
+       [0] _cmd_eval (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:993)
+       [1] _execute (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:442)
+       [2] _dispatch (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:391)
+       [3] _process (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:347)
+
+

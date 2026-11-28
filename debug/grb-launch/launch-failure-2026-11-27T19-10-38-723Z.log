@@ -1,0 +1,17 @@
+Failure: Godot exited (code null) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":52618,"proto":"grb/1","tier_default":2,"token":"10b18291d9547d10f94b735724fb3a5d669ed4df4be11b64"}
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Parse Error: Function "_validate_controlled_handle_turnover()" is a coroutine, so it must be called with "await".
+   at: GDScript::reload (res://game/realtime/phase8c_validator.gd:92)
+ERROR: Failed to load script "res://game/realtime/phase8c_validator.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+
+

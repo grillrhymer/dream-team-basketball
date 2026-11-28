@@ -1,0 +1,38 @@
+Failure: Godot exited (code 1) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":60118,"proto":"grb/1","tier_default":1,"token":"221bf8a08e0e7e1b2dd47c6f95ca1b370d075e795eb0695a"}
+PHASE8B_RESULT=FAIL | Possession assertion failed: continuous actions did not hand off possession.
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Invalid access to property or key 'resolver' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._select_continuous_action (res://game/realtime/real_time_court_world.gd:631)
+   GDScript backtrace (most recent call first):
+       [0] _select_continuous_action (res://game/realtime/real_time_court_world.gd:631)
+       [1] _start_next_scenario_action (res://game/realtime/real_time_court_world.gd:605)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:493)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:302)
+       [4] run_validation (res://game/realtime/phase8b_validator.gd:64)
+       [5] _validate_coaching_influence (res://game/realtime/phase8b_validator.gd:252)
+       [6] _discard_worlds (res://game/realtime/phase8b_validator.gd:259)
+SCRIPT ERROR: Invalid access to property or key 'resolver' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._select_continuous_action (res://game/realtime/real_time_court_world.gd:631)
+   GDScript backtrace (most recent call first):
+       [0] _select_continuous_action (res://game/realtime/real_time_court_world.gd:631)
+       [1] _start_next_scenario_action (res://game/realtime/real_time_court_world.gd:605)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:493)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:302)
+       [4] run_validation (res://game/realtime/phase8b_validator.gd:65)
+       [5] _validate_coaching_influence (res://game/realtime/phase8b_validator.gd:252)
+       [6] _discard_worlds (res://game/realtime/phase8b_validator.gd:259)
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

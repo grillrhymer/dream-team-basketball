@@ -1,0 +1,15 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":60063,"proto":"grb/1","tier_default":1,"token":"3cba557160d9eb3231cc5a161b756c50df8bd1937ec13dae"}
+PHASE8E2 FAIL Pace settings did not change action or movement behavior directionally.
+PHASE8E2_METRICS={"checks":["rim, interior, midrange, wing, corner, top, both arc boundaries, and attack directions"],"metrics":{},"status":"FAIL"}
+
+
+
+=== STDERR ===
+(empty)
+

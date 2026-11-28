@@ -1,0 +1,18 @@
+Failure: Godot exited (code 0) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":49288,"proto":"grb/1","tier_default":2,"token":"b8e18ebd9f286b92242f9c6cfa3747f041450a9599845158"}
+{"checks":["authoritative shot geometry","shot flight, rules transition, box score, and gameplay events","controlled shooting-foul attribution","block attribution (seed 80124)","controlled ball-handler turnover resolver reachability","spatial rebound (seed 80123)","pass flight and valid turnover attribution"],"detail":"{\"checks\":[\"authoritative shot geometry\",\"shot flight, rules transition, box score, and gameplay events\",\"controlled shooting-foul attribution\",\"block attribution (seed 80124)\",\"controlled ball-handler turnover resolver reachability\",\"spatial rebound (seed 80123)\",\"pass flight and valid turnover attribution\"],\"continuous_event_count\":64,\"continuous_outcome_count\":54,\"continuous_possession_switches\":8,\"continuous_random_draw_count\":194,\"continuous_ticks\":12000,\"deterministic\":true,\"final_score\":{\"CHF\":0,\"KYW\":0},\"fixed_tick_hz\":60,\"phase8d_full_game_loop_omitted\":true,\"quick_sim_and_legacy_live_game_untouched\":true,\"result\":\"PASS\",\"score_and_box_score_reconciled\":true}","result":"PASS"}
+
+
+
+=== STDERR ===
+WARNING: 72 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

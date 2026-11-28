@@ -1,0 +1,7 @@
+SINGLE_AUDIT START seed=8126001 home=CHF away=KYW rules=authentic
+PROGRESS tick=36000 period=1 clock=169.250 score={"CHF":45,"KYW":43}
+PROGRESS tick=72000 period=2 clock=353.500 score={"CHF":103,"KYW":95}
+PROGRESS tick=108000 period=3 clock=539.200 score={"CHF":155,"KYW":149}
+PROGRESS tick=144000 period=4 clock=720.000 score={"CHF":206,"KYW":199}
+PROGRESS tick=180000 period=4 clock=186.317 score={"CHF":274,"KYW":253}
+SINGLE_AUDIT PASS seed=8126001 ticks=192341 score={"CHF":287,"KYW":276}

@@ -1,0 +1,54 @@
+Failure: Godot exited (code 0) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+
+=== PHASE 1 DATA FOUNDATION VALIDATION ===
+NBA players: 3819
+NBA teams: 40
+Historical stints: 23031
+Overall ratings: 2178
+GDRB_READY:{"input_mode":"synthetic","port":58941,"proto":"grb/1","tier_default":1,"token":"c44f045dc476f5ba5dfb54e6ace288f6a19c4994149e36d6"}
+Attribute sets: 2178
+Jersey numbers: 1659
+Draftable team-seasons: 91
+PFA franchises: 30
+VALID PLAYER
+  Stable ID: curryst01
+  Name: Stephen Curry
+  Coarse position: G
+  Season/team: 2026/GSW
+  NBA provenance: Golden State Warriors
+  Stint position: PG
+  Eligible slots: ["PG", "SG"]
+  Overall: 95
+  Attribute count: 36
+  Stats: 26.6 PPG / 3.6 RPG / 4.7 APG
+  Jersey number: 30
+VALID PFA FRANCHISE
+  Team code: LVH
+  Identity: Las Vegas High Rollers
+  Division: Coast
+  Colors: ["#111111", "#D4AF37", "#A31324"]
+  Arena: The House
+  Logo: res://data/pfa/pfa/logos/lvh-256.png
+  Court: res://data/pfa/pfa/courts/LVH.jpg
+  Replaces NBA: ["LAC"]
+PROVENANCE SEPARATION
+  LAC resolves to: LVH
+  GSW resolves to: Honolulu Tide
+=== DATA FOUNDATION VALIDATION COMPLETE ===
+
+PHASE 1 RESULT: PASS
+
+
+
+=== STDERR ===
+WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

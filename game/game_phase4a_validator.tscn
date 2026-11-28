@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/game_phase4a_validator.gd" id="1"]
+
+[node name="GamePhase4AValidator" type="Node"]
+script = ExtResource("1")

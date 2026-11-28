@@ -1,0 +1,43 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+PHASE 4B VALIDATION STARTED
+GDRB_READY:{"input_mode":"synthetic","port":55691,"proto":"grb/1","tier_default":1,"token":"ba6557d3eaf3d44398f402c300f4d65bb7766923483428ae"}
+pregame_and_period_start_contract=true
+clock_advance_single_decrement=true
+timeout_legality=true
+foul_penalty_boundary=true
+missed_final_ft_live=true
+rejected_substitution_preserves_state=true
+foulout_replacement=true
+rules_boundary_checks=true
+compatibility_adjustment_reconciles_without_player_stats=true
+and_one_rules_and_box_score=true
+step_full_mode_identical=true
+rng_draw_count=1189
+coaching_updates_applied=6
+coaching_source_isolation=true
+seed=80123 score={ "CHF": 53, "KYW": 58 } winner=KYW steps=124
+box_metrics={ "points": 111, "fgm": 48, "fga": 90, "three_made": 8, "three_attempted": 16, "ftm": 7, "fta": 9, "assists": 25, "turnovers": 17, "steals": 11, "blocks": 2, "rebounds": 43, "offensive_rebounds": 13, "personal_fouls": 8, "free_throw_attempted": 9 }
+box_score_reconciled_seed_80123=true
+period_starts_valid=true
+seed=80124 score={ "CHF": 60, "KYW": 56 } winner=CHF steps=127
+seed=80124 box_score_reconciled=true rng_draws=1280
+seed=80125 score={ "CHF": 53, "KYW": 54 } winner=KYW steps=123
+seed=80125 box_score_reconciled=true rng_draws=1206
+three_seed_aggregate={ "points": 334, "fgm": 134, "fga": 266, "three_made": 28, "three_attempted": 67, "ftm": 38, "fta": 51, "assists": 51, "turnovers": 49, "steals": 25, "blocks": 7, "rebounds": 138, "offensive_rebounds": 34, "personal_fouls": 41, "free_throw_attempted": 51 }
+phase4b_result=PASS
+PHASE 4B VALIDATION RESULT: PASS
+
+
+
+=== STDERR ===
+WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

@@ -1,0 +1,12 @@
+PHASE8E4_CLEAN START seeds=8126001-8126005 rules=authentic
+GAME START index=1 seed=8126001
+GAME PASS seed=8126001 home=CHF away=KYW score={"CHF":267,"KYW":300} ticks=194345 runtime=136.760
+GAME START index=2 seed=8126002
+GAME PASS seed=8126002 home=KYW away=CHF score={"CHF":236,"KYW":301} ticks=192107 runtime=134.631
+GAME START index=3 seed=8126003
+GAME PASS seed=8126003 home=CHF away=KYW score={"CHF":277,"KYW":238} ticks=190227 runtime=134.064
+GAME START index=4 seed=8126004
+GAME PASS seed=8126004 home=KYW away=CHF score={"CHF":248,"KYW":265} ticks=191920 runtime=134.156
+GAME START index=5 seed=8126005
+GAME PASS seed=8126005 home=CHF away=KYW score={"CHF":232,"KYW":252} ticks=189116 runtime=133.324
+PHASE8E4_CLEAN PASS games=5 runtime=687.002

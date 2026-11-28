@@ -1,0 +1,13 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":59749,"proto":"grb/1","tier_default":1,"token":"24af2106b84cd94034ec13e7e3b62628303d602587a595aa"}
+
+
+
+=== STDERR ===
+(empty)
+

@@ -1,0 +1,39 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":60645,"proto":"grb/1","tier_default":3,"token":"8f8ea92ae483af1364f792a9ea3e260a4172c4640c17ea4f"}
+PHASE 6A VALIDATION STARTED
+presentation_non_interference=true
+simulation_rng_draws_unchanged=true
+adapter_determinism=true
+event_translation_coverage=true
+phase5_authoritative_baseline=true
+complete_event_chunk_playback=true
+chunks_consumed=121
+active_player_mapping_valid=true
+ball_state_valid=true
+displayed_final_score={ "CHF": 53, "KYW": 58 }
+displayed_winner=KYW
+playback_reached_game_final=true
+unsupported_translations=0
+seed=80123
+event_count=234
+chunk_count=121
+outcome_count=124
+rng_draw_count=1189
+phase6a_result=PASS
+Phase 6A validation complete.
+PHASE 6A VALIDATION RESULT: PASS
+
+
+
+=== STDERR ===
+WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

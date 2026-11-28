@@ -1,0 +1,18 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":52699,"proto":"grb/1","tier_default":2,"token":"60a47c71b6cbbe5101571fa0a28268ae2daabbd424b52d7d"}
+{"checks":["authoritative shot geometry","shot flight, rules transition, box score, and gameplay events","shooting-foul attribution (seed 80147)","block attribution (seed 80124)","controlled ball-handler turnover resolver reachability","spatial rebound (seed 80123)","pass flight and valid turnover attribution"],"detail":"Continuous-play assertion failed: no authoritative shot outcome was produced. ticks=12000 world_phase=HALF_COURT possession_switches=4 outcomes=46 audit={\"drive_foul_evaluations\":67,\"duplicate_shot_rejections\":0,\"free_throw_commits\":0,\"non_shooting_foul_commits\":2,\"pass_commits\":40,\"pass_risk_evaluations\":40,\"rebound_commits\":0,\"rebound_proposals\":0,\"shot_commits\":0,\"shot_foul_commits\":0,\"shot_foul_evaluations\":0,\"shot_proposals\":0}","result":"FAIL"}
+
+
+
+=== STDERR ===
+WARNING: 96 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

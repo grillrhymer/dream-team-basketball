@@ -1,0 +1,18 @@
+Failure: Godot exited (code 0) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":64209,"proto":"grb/1","tier_default":2,"token":"26d95d9c5bbcd8c5b4bf2e0980ed27823078b7e82add0e7c"}
+[PASS] phase8e4 focused validation passed
+
+
+
+=== STDERR ===
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

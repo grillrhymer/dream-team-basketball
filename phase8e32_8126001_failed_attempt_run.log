@@ -1,0 +1,2 @@
+PHASE8E1 START sample_count=5 first_seed=8126001 rules=authentic
+PHASE8E1_RESULT=FAIL Game 1 runtime failed: A shot in flight must reference an active shooter and pending outcome.

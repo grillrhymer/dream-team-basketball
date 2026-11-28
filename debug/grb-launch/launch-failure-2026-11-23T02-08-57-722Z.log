@@ -1,0 +1,39 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+PHASE 5 VALIDATION STARTED
+GDRB_READY:{"input_mode":"synthetic","port":58864,"proto":"grb/1","tier_default":1,"token":"9369b2c0155ae11efc870333e4f623c37a496908b5ff0d78"}
+complete_event_stream=true
+step_full_event_parity=true
+same_seed_event_determinism=true
+event_box_score_reconciled=true
+phase4b_basketball_outcomes_unchanged=true
+accepted_timeout_events=0
+accepted_substitution_events=30
+accepted_foul_events=8
+accepted_timeout_substitution_foul_events=true
+overtime_lifecycle=true
+seed=80123
+event_count=234
+chunk_count=121
+outcome_count=121
+rng_draw_count=1189
+final_score={ "CHF": 53, "KYW": 58 }
+winner=KYW
+event_kind_counts={ "game_start": 1, "period_start": 4, "jump_ball": 1, "shot_missed": 42, "rebound": 43, "turnover": 17, "shot_made": 48, "foul": 8, "steal": 11, "block": 2, "clock_boundary": 4, "period_end": 4, "substitution": 30, "inbound": 3, "free_throw_made": 7, "free_throw_missed": 2, "free_throw_sequence_complete": 6, "game_final": 1 }
+final_event=game_final
+phase5_result=PASS
+PHASE 5 VALIDATION RESULT: PASS
+
+
+
+=== STDERR ===
+WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

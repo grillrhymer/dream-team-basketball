@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "godot-runtime-bridge": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\Users\\Starfish\\godot-runtime-bridge\\mcp\\index.js"
+      ],
+      "env": {
+        "GODOT_PATH": "C:\\Users\\Starfish\\Documents\\GodotFolder\\Godot_v4.7.2-stable_win64.exe"
+      },
+      "tools": ["*"]
+    }
+  }
+}

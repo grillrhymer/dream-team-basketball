@@ -1,0 +1,33 @@
+Failure: Godot exited (code null) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":59919,"proto":"grb/1","tier_default":1,"token":"2b5b979624a86fae636d20fece0b6cdc7b43482436984b27"}
+
+
+
+=== STDERR ===
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+ERROR: Tween (bound to /root/CourtSandbox/@Node@71): started with no Tweeners.
+   at: step (scene/animation/tween.cpp:366)
+
+

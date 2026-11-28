@@ -1,0 +1,27 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":54836,"proto":"grb/1","tier_default":1,"token":"04627ed793b2d3541b829df37e404978e4caab7d6e184c15"}
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Parse Error: Could not find type "GameSimulationResult" in the current scope.
+   at: GDScript::reload (res://game/simulation_phase4b_validator.gd:97)
+SCRIPT ERROR: Parse Error: Could not find type "GameSimulationResult" in the current scope.
+   at: GDScript::reload (res://game/simulation_phase4b_validator.gd:118)
+SCRIPT ERROR: Parse Error: Could not find type "GameSimulationResult" in the current scope.
+   at: GDScript::reload (res://game/simulation_phase4b_validator.gd:205)
+SCRIPT ERROR: Parse Error: Could not find type "GameSimulationResult" in the current scope.
+   at: GDScript::reload (res://game/simulation_phase4b_validator.gd:217)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "current_result".
+   at: GDScript::reload (res://game/simulation_phase4b_validator.gd:111)
+SCRIPT ERROR: Parse Error: Could not resolve external class member "simulate_to_completion".
+   at: GDScript::reload (res://game/simulation_phase4b_validator.gd:125)
+ERROR: Failed to load script "res://game/simulation_phase4b_validator.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+
+

@@ -1,0 +1,162 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":52191,"proto":"grb/1","tier_default":2,"token":"4028d2a62cb30563000d9948271eebfc4fd592a4a1ac004a"}
+PHASE8A_RESULT=FAIL | Transition assertion failed: no demo possession handoff occurred.
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+       [1] _advance_team_action (res://game/realtime/real_time_court_world.gd:902)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:502)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'game' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._resolve_ball_handler_decision (res://game/realtime/real_time_court_world.gd:989)
+   GDScript backtrace (most recent call first):
+       [0] _resolve_ball_handler_decision (res://game/real
+
+[stderr truncated]

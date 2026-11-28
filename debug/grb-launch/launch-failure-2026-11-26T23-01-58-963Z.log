@@ -1,0 +1,19 @@
+Failure: Godot exited (code 1) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":60229,"proto":"grb/1","tier_default":1,"token":"9403f1fbb63f68cd6ceabbe090ad78fa59dc45f2ab2c79ac"}
+PHASE8D FAIL Overtime did not reach a rules-declared final within two periods: final=true period=3 overtime=0 score={"CHF":18,"KYW":7} clock=0.000 ticks=12394 flow=11.
+PHASE8D BOUNDARIES: Released-shot clock-boundary behavior is covered by Phase 8E2 focused tests.
+
+
+
+=== STDERR ===
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

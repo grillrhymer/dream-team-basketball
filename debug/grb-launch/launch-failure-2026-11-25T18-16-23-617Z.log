@@ -1,0 +1,52 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":56426,"proto":"grb/1","tier_default":1,"token":"25a5cd27834d5eab8919cc69f07b071b2811919f687efd81"}
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://game/realtime/real_time_team_controller.gd".
+   at: GDScript::reload (res://game/realtime/real_time_court_world.gd:8)
+   GDScript backtrace (most recent call first):
+       [0] _run_phase8b_validator (res://game/presentation/development_entry.gd:90)
+       [1] _inject_event (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:634)
+       [2] _inject_mouse_release (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:626)
+       [3] _process (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:328)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://game/realtime/real_time_team_controller.gd".
+   at: GDScript::reload (res://game/realtime/real_time_court_world.gd:8)
+   GDScript backtrace (most recent call first):
+       [0] _run_phase8b_validator (res://game/presentation/development_entry.gd:90)
+       [1] _inject_event (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:634)
+       [2] _inject_mouse_release (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:626)
+       [3] _process (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:328)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://game/realtime/phase8b_validator.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] _run_phase8b_validator (res://game/presentation/development_entry.gd:90)
+       [1] _inject_event (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:634)
+       [2] _inject_mouse_release (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:626)
+       [3] _process (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:328)
+ERROR: Failed to load script "res://game/realtime/phase8b_validator.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _run_phase8b_validator (res://game/presentation/development_entry.gd:90)
+       [1] _inject_event (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:634)
+       [2] _inject_mouse_release (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:626)
+       [3] _process (res://addons/godot-runtime-bridge/runtime_bridge/DebugServer.gd:328)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _create_world (res://game/realtime/phase8b_validator.gd:175)
+   GDScript backtrace (most recent call first):
+       [0] _create_world (res://game/realtime/phase8b_validator.gd:175)
+       [1] _validate_scenario (res://game/realtime/phase8b_validator.gd:113)
+       [2] run_validation (res://game/realtime/phase8b_validator.gd:37)
+       [3] _run_validation (res://game/realtime/phase8b_validator.gd:18)
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

@@ -1,0 +1,14 @@
+Failure: Godot exited (code null) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":61285,"proto":"grb/1","tier_default":2,"token":"1786a724d996fea438636510db9ab8fc0cdf66a66fd569dc"}
+LIVE_GAME_VALIDATION_PASS steps=121 chunks=121 events=234 score=53-58 rng=1189 coaching=pause-skip-timeout
+
+
+
+=== STDERR ===
+(empty)
+

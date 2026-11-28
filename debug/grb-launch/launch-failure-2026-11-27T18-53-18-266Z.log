@@ -1,0 +1,18 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+[FAIL] Corner zone is not a three for attack direction true
+GDRB_READY:{"input_mode":"synthetic","port":52062,"proto":"grb/1","tier_default":2,"token":"ed32859628c9516fb249539fd8f8e24c735c1ea74273f078"}
+
+
+
+=== STDERR ===
+WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

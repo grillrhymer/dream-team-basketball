@@ -1,0 +1,63 @@
+Failure: Godot exited (code 0) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":60662,"proto":"grb/1","tier_default":3,"token":"0f15b214cfae555b70f76b6a7b42d9aa46e2ad28502ada08"}
+DRAFT VALIDATOR STARTED
+
+=== PHASE 2 DRAFT AND ROSTER VALIDATION ===
+STARTING FIVE
+  Source team-seasons: ["2008:HOU", "2026:WAS", "2005:SAS", "2013:MIA", "2026:CLE"]
+  Roster size: 5
+  PFA: LVH
+  NBA provenance: 
+    Yao Ming | 2008:HOU | C | 2008:HOU:mingya01
+    CJ McCollum | 2026:WAS | PG | 2026:WAS:mccolcj01
+    Tony Parker | 2005:SAS | SG | 2005:SAS:parketo01
+    LeBron James | 2013:MIA | SF | 2013:MIA:jamesle01
+    Evan Mobley | 2026:CLE | PF | 2026:CLE:mobleev01
+  Valid: true
+PLAYOFF
+  Teams: 16
+  Rounds: 5
+  Total roster entries: 80
+  Valid: true
+  Same seed deterministic: true
+SEASON
+  Teams: 30
+  Rounds: 10
+  Starter entries: 150
+  Bench entries: 150
+  Valid: true
+  Same seed deterministic: true
+TEST MODE
+  Team: HNL / GSW / entries=5
+    John Stockton | 1990:UTA | PG
+    Kobe Bryant | 2006:LAL | SG
+    Scottie Pippen | 1994:CHI | SF
+    Tim Duncan | 2002:SAS | PF
+    Shaquille O'Neal | 2000:LAL | C
+  Team: HWD / LAL / entries=5
+    Jason Williams | 2002:MEM | PG
+    Michael Jordan | 1987:CHI | SG
+    LeBron James | 2006:CLE | SF
+    Draymond Green | 2016:GSW | PF
+    Kareem Abdul-Jabbar | 1981:LAL | C
+  Valid: true
+  PFA replacements in season/playoff: 30
+  Starting Five same seed deterministic: true
+=== PHASE 2 VALIDATION COMPLETE ===
+
+PHASE 2 RESULT: PASS
+
+
+
+=== STDERR ===
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

@@ -1,0 +1,19 @@
+Failure: Godot exited (code 1) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":52110,"proto":"grb/1","tier_default":2,"token":"9f05ce0a389e2e3e7df9a2677385487413190755529310e9"}
+PHASE8E2 FAIL One action phase rolled the drive-foul outcome multiple times.
+PHASE8E2_METRICS={"checks":["rim, interior, midrange, wing, corner, top, both arc boundaries, and attack directions","open-shot selection, weak/strong perimeter ratings, action reachability, coaching, and pace"],"metrics":{"action_families_selected":["ISOLATION","DRIVE","POST","PICK_AND_ROLL","OFF_BALL_SCREEN","DRIVE_AND_KICK"],"action_family_reachability_draws":600,"coaching_scores":{"balanced_drive":0.828,"balanced_three_shoot":0.856,"bombs_three_shoot":0.976,"paint_drive":1.168},"live_three_point_attempt":{"attempted":1,"shot_zone":"top_three"}},"status":"FAIL"}
+
+
+
+=== STDERR ===
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

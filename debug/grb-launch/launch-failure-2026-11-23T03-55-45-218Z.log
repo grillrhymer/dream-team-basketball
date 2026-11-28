@@ -1,0 +1,18 @@
+Failure: Godot exited (code null) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":61259,"proto":"grb/1","tier_default":2,"token":"63e0379acf5dc150f9891892e9865afc6e22fc0f71ed701a"}
+
+
+
+=== STDERR ===
+ERROR: LIVE_GAME_VALIDATION_FAIL: Second watched step completed before skip could be exercised.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://game/presentation/live_game_validator.gd:270)
+       [1] _run_validation (res://game/presentation/live_game_validator.gd:215)
+
+

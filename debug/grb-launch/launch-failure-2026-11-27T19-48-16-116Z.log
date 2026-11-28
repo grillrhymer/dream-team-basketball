@@ -1,0 +1,85 @@
+Failure: Godot exited (code 1) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":53387,"proto":"grb/1","tier_default":2,"token":"d4bfe07f739a30572e09d4683d77a8cc5fe4e9993068e979"}
+SHOT_LIFECYCLE_FAIL={"ball_owner":"","ball_state":"SHOT_FLIGHT","game_clock":44.4166666666667,"game_flow":5,"game_possession":"","pending_shot":{"accepted":true,"assister_id":"","attempt":{"block_probability":0.0,"block_roll":-1.0,"blocked":false,"contest":0.0,"defender_distance_feet":18.7999992370605,"foul_probability":0.0,"foul_roll":-1.0,"fouled":false,"made":true,"make_probability":0.601016090393066,"make_roll":0.573411524295807,"nearest_defender_id":"bryanko01","rating_key":"shot-3pt","shooter_rating":90,"shot_distance_feet":25.2459774017334,"shot_family":"three","shot_value":3},"blocker_id":"","creation":"off_ball_screen","fouled":false,"fouler_id":"","kind":"shot","made":true,"points":3,"shooter_id":"jordami01","shot_id":"shot:1","shot_type":"three","shot_zone":"top_three","team_code":"CHF"},"period":0,"period_end_shot":false,"possession_team":"CHF","shot_clock":23.4166666666667,"shot_source":"jordami01","tick":35,"world_phase":"SHOT_FLIGHT"}
+SHOT_LIFECYCLE_FAIL={"ball_owner":"","ball_state":"SHOT_FLIGHT","game_clock":59.4,"game_flow":5,"game_possession":"","pending_shot":{"accepted":true,"assister_id":"","attempt":{"block_probability":0.0,"block_roll":-1.0,"blocked":false,"contest":0.764999523758888,"defender_distance_feet":1.88000380992889,"foul_probability":0.035,"foul_roll":0.6899174451828,"fouled":false,"made":true,"make_probability":0.284798946261406,"make_roll":0.224279701709747,"nearest_defender_id":"jordami01","rating_key":"shot-3pt","shooter_rating":50,"shot_distance_feet":26.0502872467041,"shot_family":"three","shot_value":3},"blocker_id":"","creation":"phase8e2-shot-clock-boundary","fouled":false,"fouler_id":"","kind":"shot","made":true,"points":3,"shooter_id":"bryanko01","shot_id":"shot:1","shot_type":"three","shot_zone":"top_three","team_code":"KYW"},"period":0,"period_end_shot":false,"possession_team":"KYW","shot_clock":0.0,"shot_source":"bryanko01","tick":36,"world_phase":"SHOT_FLIGHT"}
+SHOT_LIFECYCLE_FAIL={"ball_owner":"","ball_state":"SHOT_FLIGHT","game_clock":19.7833333333348,"game_flow":5,"game_possession":"","pending_shot":{"accepted":true,"assister_id":"onealsh01","attempt":{"block_probability":0.0692179002761841,"block_roll":0.192991241812706,"blocked":false,"contest":0.762686461210251,"defender_distance_feet":1.89850831031799,"foul_probability":0.0918149168968201,"foul_roll":0.241576254367828,"fouled":false,"made":true,"make_probability":0.52046270775795,"make_roll":0.446146368980408,"nearest_defender_id":"thompam01","rating_key":"layup","shooter_rating":92,"shot_distance_feet":7.83527374267578,"shot_family":"rim","shot_value":2},"blocker_id":"","creation":"drive","fouled":false,"fouler_id":"","kind":"shot","made":true,"points":2,"shooter_id":"castlst01","shot_id":"shot:4","shot_type":"rim","shot_zone":"rim","team_code":"CHF"},"period":0,"period_end_shot":false,"possession_team":"CHF","shot_clock":20.5333333333335,"shot_source":"castlst01","tick":1734,"world_phase":"SHOT_FLIGHT"}
+PHASE8E2 FAIL Short live sample failed: A restart cannot clear or replace an unresolved shot in flight.
+PHASE8E2_METRICS={"checks":["rim, interior, midrange, wing, corner, top, both arc boundaries, and attack directions","open-shot selection, weak/strong perimeter ratings, action reachability, coaching, and pace","one-shot, one-pass-risk, one-rebound, one-foul-evaluation, and event/stat commits","eligible shot-foul evaluation audit","released shots across shot-clock and period boundaries; unreleased expiration"],"metrics":{"action_families_selected":["ISOLATION","DRIVE","POST","PICK_AND_ROLL","OFF_BALL_SCREEN","DRIVE_AND_KICK"],"action_family_reachability_draws":600,"coaching_scores":{"balanced_drive":0.828,"balanced_three_shoot":0.856,"bombs_three_shoot":0.976,"paint_drive":1.168},"live_three_point_attempt":{"attempted":1,"shot_zone":"top_three"},"outcome_guards":{"drive_foul_evaluations":1,"duplicate_shot_rejections":1,"free_throw_commits":0,"non_shooting_foul_commits":0,"pass_commits":0,"pass_risk_evaluations":1,"rebound_commits":1,"rebound_proposals":0,"shot_commits":1,"shot_foul_commits":0,"shot_foul_evaluations":1,"shot_proposals":1},"shot_foul_evaluation":{"evaluations":1,"probability":0.119000001192093,"roll":0.55364978313446}},"status":"FAIL"}
+
+
+
+=== STDERR ===
+ERROR: Real-time court invariant failed: A restart cannot clear or replace an unresolved shot in flight.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail_invariant (res://game/realtime/real_time_court_world.gd:2298)
+       [1] synchronize_restart (res://game/realtime/real_time_court_world.gd:317)
+       [2] begin_inbound (res://game/realtime/real_time_court_world.gd:355)
+       [3] _advance_shot_flight (res://game/realtime/real_time_court_world.gd:1318)
+       [4] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:535)
+       [5] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [6] _tick (res://game/realtime/real_time_game_controller.gd:196)
+       [7] advance_ticks (res://game/realtime/real_time_game_controller.gd:130)
+       [8] _validate_live_three_point (res://game/realtime/phase8e2_validator.gd:305)
+       [9] _run_validation (res://game/realtime/phase8e2_validator.gd:51)
+ERROR: A restart cannot clear or replace an unresolved shot in flight.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://game/realtime/real_time_game_controller.gd:468)
+       [1] _tick (res://game/realtime/real_time_game_controller.gd:202)
+       [2] advance_ticks (res://game/realtime/real_time_game_controller.gd:130)
+       [3] _validate_live_three_point (res://game/realtime/phase8e2_validator.gd:305)
+       [4] _run_validation (res://game/realtime/phase8e2_validator.gd:51)
+ERROR: Real-time court invariant failed: A restart cannot clear or replace an unresolved shot in flight.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail_invariant (res://game/realtime/real_time_court_world.gd:2298)
+       [1] synchronize_restart (res://game/realtime/real_time_court_world.gd:317)
+       [2] begin_inbound (res://game/realtime/real_time_court_world.gd:355)
+       [3] _advance_shot_flight (res://game/realtime/real_time_court_world.gd:1318)
+       [4] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:535)
+       [5] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [6] _tick (res://game/realtime/real_time_game_controller.gd:196)
+       [7] advance_ticks (res://game/realtime/real_time_game_controller.gd:130)
+       [8] _validate_clock_boundaries (res://game/realtime/phase8e2_validator.gd:503)
+       [9] _run_validation (res://game/realtime/phase8e2_validator.gd:73)
+ERROR: A restart cannot clear or replace an unresolved shot in flight.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://game/realtime/real_time_game_controller.gd:468)
+       [1] _tick (res://game/realtime/real_time_game_controller.gd:202)
+       [2] advance_ticks (res://game/realtime/real_time_game_controller.gd:130)
+       [3] _validate_clock_boundaries (res://game/realtime/phase8e2_validator.gd:503)
+       [4] _run_validation (res://game/realtime/phase8e2_validator.gd:73)
+ERROR: Real-time court invariant failed: A restart cannot clear or replace an unresolved shot in flight.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail_invariant (res://game/realtime/real_time_court_world.gd:2298)
+       [1] synchronize_restart (res://game/realtime/real_time_court_world.gd:317)
+       [2] begin_inbound (res://game/realtime/real_time_court_world.gd:355)
+       [3] _advance_shot_flight (res://game/realtime/real_time_court_world.gd:1318)
+       [4] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:535)
+       [5] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [6] _tick (res://game/realtime/real_time_game_controller.gd:196)
+       [7] advance_ticks (res://game/realtime/real_time_game_controller.gd:130)
+       [8] _validate_spacing_and_secondary_actions (res://game/realtime/phase8e2_validator.gd:599)
+       [9] _run_validation (res://game/realtime/phase8e2_validator.gd:82)
+ERROR: A restart cannot clear or replace an unresolved shot in flight.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://game/realtime/real_time_game_controller.gd:468)
+       [1] _tick (res://game/realtime/real_time_game_controller.gd:202)
+       [2] advance_ticks (res://game/realtime/real_time_game_controller.gd:130)
+       [3] _validate_spacing_and_secondary_actions (res://game/realtime/phase8e2_validator.gd:599)
+       [4] _run_validation (res://game/realtime/phase8e2_validator.gd:82)
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

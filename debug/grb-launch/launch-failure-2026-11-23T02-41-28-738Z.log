@@ -1,0 +1,103 @@
+Failure: Godot exited (code null) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":59622,"proto":"grb/1","tier_default":2,"token":"b2b6b9a5f10cede96535fdaba2939b9463caac115c29b002"}
+
+
+
+=== STDERR ===
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+   at: _set_size (scene/gui/control.cpp:1519)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://game/presentation/player_marker.gd:21)
+       [1] _create_presenters (res://game/presentation/court_surface.gd:212)
+       [2] _ready (res://game/presentation/court_surface.gd:30)
+       [3] _build_ui (res://game/presentation/court_sandbox.gd:105)
+       [4] _ready (res://game/presentation/court_sandbox.gd:43)
+
+

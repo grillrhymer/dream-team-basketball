@@ -1,0 +1,20 @@
+Failure: Godot exited (code 0) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":52232,"proto":"grb/1","tier_default":2,"token":"958cda4c67c22f80730395b8d74de0d71289a8e420e06527"}
+PHASE8D PASS deterministic full game, overtime, clocks, pause, speed, inbounds, timeout, CPU coaching, substitutions, events and reconciliation
+PHASE8D BOUNDARIES: Released-shot clock-boundary behavior is covered by Phase 8E2 focused tests.
+PHASE8D_METRICS={"coaching_checkpoints":{"period_break":"CPU balanced; user prop","rng_draws_at_resume":0,"timeout_resume":"CPU perim from opponent three-point attempts; user prop"},"full_game":{"coaching_update_count":6,"event_count":262,"inbound_reasons":{"free-throw":4,"made-basket":21,"quarter-start":3,"timeout":1},"outcome_count":167,"overtimes":2,"period_scores":{"CHF":[6,4,4,3,2,9],"KYW":[6,6,1,4,2,5]},"random_draw_count":256,"score":{"CHF":28,"KYW":24},"seed":80123,"team_totals":{"CHF":{"assists":5,"blocks":1,"defensive_rebounds":3,"fga":20,"fgm":13,"fta":1,"ftm":1,"minutes":22.5000000000021,"offensive_rebounds":2,"personal_fouls":3,"points":28,"rebounds":5,"steals":2,"three_attempted":1,"three_made":1,"turnovers":1},"KYW":{"assists":4,"blocks":0,"defensive_rebounds":5,"fga":21,"fgm":10,"fta":5,"ftm":4,"minutes":22.5000000000021,"offensive_rebounds":7,"personal_fouls":2,"points":24,"rebounds":12,"steals":1,"three_attempted":0,"three_made":0,"turnovers":2}},"ticks":18365,"winner":"CHF"},"overtime_game":{"overtimes":1,"period_scores":{"CHF":[0,0,0,0,8],"KYW":[0,0,0,0,3]},"score":{"CHF":8,"KYW":3},"ticks":6229,"winner":"CHF"}}
+
+
+
+=== STDERR ===
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

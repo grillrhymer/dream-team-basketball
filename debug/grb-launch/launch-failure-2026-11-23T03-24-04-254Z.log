@@ -1,0 +1,48 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":60669,"proto":"grb/1","tier_default":3,"token":"49d8039c82825bc24ada62ff20cf7f8839f2cfebd9864b39"}
+
+=== PHASE 3 COACHING VALIDATION ===
+USER COACHING
+  Offense: bombs
+  Defensive emphasis: perim
+  Pace: fast
+  Featured: stockjo01
+  Defensive focus: jordami01
+  Valid: true
+  Invalid feature rejected: true
+  Invalid focus rejected: true
+CPU COACHING
+  Perimeter scenario defense: perim
+  Perimeter scenario focus: jordami01
+  Interior scenario defense: prop
+  Interior scenario focus: greendr01
+  Valid: true
+PFA TEAM IDENTITY
+  Team: LVH
+  PFA: LVH
+  Style: SHOOTERS
+  Menu: { "style": "SHOOTERS", "primaries": ["FLOPPY", "PINDOWN", "HAMMER"], "counters": ["DRIFT", "CORNER_RELOC"] }
+  Offense: bombs
+  Pace: normal
+  Coverage: hedge
+  Scheme: man
+  Timeout requested: true
+STRATEGY ONLY INVARIANT: true
+=== PHASE 3 VALIDATION COMPLETE ===
+
+PHASE 3 RESULT: PASS
+
+
+
+=== STDERR ===
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

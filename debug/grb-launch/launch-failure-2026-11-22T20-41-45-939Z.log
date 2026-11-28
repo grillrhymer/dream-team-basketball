@@ -1,0 +1,43 @@
+Failure: Godot exited (code 0) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+PHASE 4B VALIDATION STARTED
+GDRB_READY:{"input_mode":"synthetic","port":55625,"proto":"grb/1","tier_default":1,"token":"5e0148d76dd5be8b1551b95231eaf749a917f3892cdd0300"}
+pregame_and_period_start_contract=true
+clock_advance_single_decrement=true
+timeout_legality=true
+foul_penalty_boundary=true
+missed_final_ft_live=true
+rejected_substitution_preserves_state=true
+foulout_replacement=true
+rules_boundary_checks=true
+compatibility_adjustment_reconciles_without_player_stats=true
+and_one_rules_and_box_score=true
+step_full_mode_identical=true
+rng_draw_count=1502
+coaching_updates_applied=6
+coaching_source_isolation=true
+seed=80123 score={ "LVH": 79, "SDB": 76 } winner=LVH steps=154
+box_metrics={ "points": 155, "fgm": 63, "fga": 121, "three_made": 22, "three_attempted": 41, "ftm": 7, "fta": 10, "assists": 30, "turnovers": 15, "steals": 9, "blocks": 3, "rebounds": 60, "offensive_rebounds": 19, "personal_fouls": 10, "free_throw_attempted": 10 }
+box_score_reconciled_seed_80123=true
+period_starts_valid=true
+seed=80124 score={ "LVH": 86, "SDB": 82 } winner=LVH steps=154
+seed=80124 box_score_reconciled=true rng_draws=1538
+seed=80125 score={ "LVH": 70, "SDB": 72 } winner=SDB steps=155
+seed=80125 box_score_reconciled=true rng_draws=1535
+three_seed_aggregate={ "points": 465, "fgm": 184, "fga": 352, "three_made": 58, "three_attempted": 123, "ftm": 39, "fta": 53, "assists": 78, "turnovers": 50, "steals": 26, "blocks": 6, "rebounds": 174, "offensive_rebounds": 53, "personal_fouls": 43, "free_throw_attempted": 53 }
+phase4b_result=PASS
+PHASE 4B VALIDATION RESULT: PASS
+
+
+
+=== STDERR ===
+WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

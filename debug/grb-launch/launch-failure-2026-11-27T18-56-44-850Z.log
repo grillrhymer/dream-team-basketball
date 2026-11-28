@@ -1,0 +1,18 @@
+Failure: Godot exited (code 1) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":52218,"proto":"grb/1","tier_default":2,"token":"abc698d3c8b9e0b203a604c3e3f2e7091b8b46aff19f7e15"}
+{"checks":["authoritative shot geometry","shot flight, rules transition, box score, and gameplay events","shooting-foul attribution (seed 80147)","block attribution (seed 80124)"],"detail":"ball-handler turnover assertion failed: no seeded scenario in 1 attempts produced turnover.","result":"FAIL"}
+
+
+
+=== STDERR ===
+WARNING: 43 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

@@ -1,0 +1,193 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+PHASE 4B VALIDATION STARTED
+GDRB_READY:{"input_mode":"synthetic","port":54893,"proto":"grb/1","tier_default":1,"token":"426b4d92874fe47c995b0f6ec865e2fe466fdc45129ba760"}
+clock_advance_single_decrement=true
+timeout_legality=true
+foul_penalty_boundary=true
+missed_final_ft_live=true
+rejected_substitution_preserves_state=true
+foulout_replacement=true
+rules_boundary_checks=true
+step_full_mode_identical=false
+seed=80123 score={ "NJV": 54, "NSH": 79 } winner=NSH steps=161
+box_metrics={ "points": 133, "fgm": 53, "fga": 122, "three_made": 15, "three_attempted": 31, "ftm": 12, "fta": 21, "assists": 20, "turnovers": 18, "steals": 10, "blocks": 1, "rebounds": 75, "offensive_rebounds": 19, "personal_fouls": 15, "free_throw_attempted": 21 }
+period_starts_valid=true
+seed=80124 score={ "NJV": 73, "NSH": 66 } winner=NJV steps=166
+seed=80125 score={ "NJV": 63, "NSH": 72 } winner=NSH steps=156
+three_seed_aggregate={ "points": 407, "fgm": 165, "fga": 361, "three_made": 35, "three_attempted": 77, "ftm": 42, "fta": 63, "assists": 56, "turnovers": 56, "steals": 27, "blocks": 6, "rebounds": 210, "offensive_rebounds": 60, "personal_fouls": 44, "free_throw_attempted": 63 }
+phase4b_result=FAIL
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] _run_step_simulation (res://game/simulation_phase4b_validator.gd:107)
+       [6] _ready (res://game/simulation_phase4b_validator.gd:42)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] _run_step_simulation (res://game/simulation_phase4b_validator.gd:107)
+       [6] _ready (res://game/simulation_phase4b_validator.gd:42)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] _run_step_simulation (res://game/simulation_phase4b_validator.gd:107)
+       [6] _ready (res://game/simulation_phase4b_validator.gd:42)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] _run_step_simulation (res://game/simulation_phase4b_validator.gd:107)
+       [6] _ready (res://game/simulation_phase4b_validator.gd:42)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] _run_step_simulation (res://game/simulation_phase4b_validator.gd:107)
+       [6] _ready (res://game/simulation_phase4b_validator.gd:42)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] _run_step_simulation (res://game/simulation_phase4b_validator.gd:107)
+       [6] _ready (res://game/simulation_phase4b_validator.gd:42)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:45)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:45)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:45)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:45)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:45)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:45)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:69)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:69)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+       [1] apply_cpu_coaching (res://coaching/coaching_service.gd:211)
+       [2] _apply_cpu_coaching (res://game/basketball_simulation.gd:742)
+       [3] _start_period (res://game/basketball_simulation.gd:199)
+       [4] step (res://game/basketball_simulation.gd:103)
+       [5] simulate_to_completion (res://game/basketball_simulation.gd:124)
+       [6] _run_full_simulation (res://game/simulation_phase4b_validator.gd:125)
+       [7] _ready (res://game/simulation_phase4b_validator.gd:69)
+SCRIPT ERROR: Invalid access to property or key 'defensive_focus_player_id' on a base object of type 'RefCounted (CoachingContext)'.
+   at: _pick_exotic (res://coaching/coaching_service.gd:258)
+   GDScript backtrace (most recent call first):
+       [0] _pick_exotic (res://coaching/coaching_service.gd:258)
+ 
+
+[stderr truncated]

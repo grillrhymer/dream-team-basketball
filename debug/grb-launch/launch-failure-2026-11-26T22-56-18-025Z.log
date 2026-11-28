@@ -1,0 +1,36 @@
+Failure: Godot exited (code 1) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":60096,"proto":"grb/1","tier_default":1,"token":"c637c63e3a7f8c4cdd6ad96b38071db75ee1550ace038511"}
+PHASE8A_RESULT=FAIL | Transition assertion failed: no demo possession handoff occurred.
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Invalid access to property or key 'resolver' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._select_continuous_action (res://game/realtime/real_time_court_world.gd:631)
+   GDScript backtrace (most recent call first):
+       [0] _select_continuous_action (res://game/realtime/real_time_court_world.gd:631)
+       [1] _start_next_scenario_action (res://game/realtime/real_time_court_world.gd:605)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:493)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:302)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:68)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+SCRIPT ERROR: Invalid access to property or key 'resolver' on a base object of type 'Nil'.
+   at: RealTimeCourtWorld._select_continuous_action (res://game/realtime/real_time_court_world.gd:631)
+   GDScript backtrace (most recent call first):
+       [0] _select_continuous_action (res://game/realtime/real_time_court_world.gd:631)
+       [1] _start_next_scenario_action (res://game/realtime/real_time_court_world.gd:605)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:493)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:302)
+       [4] run_validation (res://game/realtime/phase8a_validator.gd:69)
+       [5] _run_validation (res://game/realtime/phase8a_validator.gd:18)
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

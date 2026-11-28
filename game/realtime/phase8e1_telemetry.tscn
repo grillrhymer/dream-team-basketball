@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/realtime/phase8e1_telemetry.gd" id="1"]
+
+[node name="Phase8E1Telemetry" type="Node"]
+script = ExtResource("1")

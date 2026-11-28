@@ -1,0 +1,39 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":52449,"proto":"grb/1","tier_default":2,"token":"502ccfecc0ce219d642050bb62138b3042127aa49105be42"}
+PHASE8E2 PASS
+PHASE8E2_METRICS={"checks":["rim, interior, midrange, wing, corner, top, both arc boundaries, and attack directions","open-shot selection, weak/strong perimeter ratings, action reachability, coaching, and pace","one-shot, one-pass-risk, one-rebound, one-foul-evaluation, and event/stat commits","eligible shot-foul evaluation audit","released shots across shot-clock and period boundaries; unreleased expiration","physical half-court setup, developed action phases, and secondary action"],"metrics":{"action_families_selected":["ISOLATION","DRIVE","POST","PICK_AND_ROLL","OFF_BALL_SCREEN","DRIVE_AND_KICK"],"action_family_reachability_draws":600,"coaching_scores":{"balanced_drive":0.828,"balanced_three_shoot":0.856,"bombs_three_shoot":0.976,"paint_drive":1.168},"half_court_setup_ticks":95,"live_three_point_attempt":{"attempted":1,"shot_zone":"top_three"},"outcome_guards":{"drive_foul_evaluations":1,"duplicate_shot_rejections":1,"free_throw_commits":0,"non_shooting_foul_commits":0,"pass_commits":0,"pass_risk_evaluations":1,"rebound_commits":1,"rebound_proposals":0,"shot_commits":1,"shot_foul_commits":0,"shot_foul_evaluations":1,"shot_proposals":1},"secondary_action_selected":true,"short_live_sample":{"possessions":14,"resolution_audit":{"drive_foul_evaluations":11,"duplicate_shot_rejections":0,"free_throw_commits":2,"non_shooting_foul_commits":0,"pass_commits":15,"pass_risk_evaluations":8,"rebound_commits":10,"rebound_proposals":10,"shot_commits":15,"shot_foul_commits":2,"shot_foul_evaluations":15,"shot_proposals":15},"shot_attempts":15,"three_point_attempts":0,"ticks":6000},"shot_foul_evaluation":{"evaluations":1,"probability":0.119000001192093,"roll":0.55364978313446}},"status":"PASS"}
+
+
+
+=== STDERR ===
+ERROR: Real-time court invariant failed: A shot in flight must reference an active shooter and pending outcome.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail_invariant (res://game/realtime/real_time_court_world.gd:2255)
+       [1] _check_ball_invariant (res://game/realtime/real_time_court_world.gd:2249)
+       [2] _advance_fixed_step (res://game/realtime/real_time_court_world.gd:544)
+       [3] advance_ticks (res://game/realtime/real_time_court_world.gd:306)
+       [4] _advance_period_end_shot (res://game/realtime/real_time_game_controller.gd:210)
+       [5] _tick (res://game/realtime/real_time_game_controller.gd:161)
+       [6] advance_ticks (res://game/realtime/real_time_game_controller.gd:130)
+       [7] _validate_clock_boundaries (res://game/realtime/phase8e2_validator.gd:538)
+       [8] _run_validation (res://game/realtime/phase8e2_validator.gd:73)
+ERROR: A shot in flight must reference an active shooter and pending outcome.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] _fail (res://game/realtime/real_time_game_controller.gd:468)
+       [1] _tick (res://game/realtime/real_time_game_controller.gd:202)
+       [2] advance_ticks (res://game/realtime/real_time_game_controller.gd:130)
+       [3] _validate_clock_boundaries (res://game/realtime/phase8e2_validator.gd:538)
+       [4] _run_validation (res://game/realtime/phase8e2_validator.gd:73)
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

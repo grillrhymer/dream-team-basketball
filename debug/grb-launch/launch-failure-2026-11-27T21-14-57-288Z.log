@@ -1,0 +1,18 @@
+Failure: Timeout waiting for GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":64903,"proto":"grb/1","tier_default":2,"token":"6d1c1a458e4b06398c24700bb057c639bd9cb3426d4bd96d"}
+{"checks":["authoritative shot geometry","shot flight, rules transition, box score, and gameplay events"],"detail":"shooting-foul attribution assertion failed: no seeded scenario in 48 attempts produced foul.","result":"FAIL"}
+
+
+
+=== STDERR ===
+WARNING: 63 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+

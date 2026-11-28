@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://debug/phase8e4_clean_checkpoint.gd" id="1"]
+
+[node name="Phase8E4CleanCheckpoint" type="Node"]
+script = ExtResource("1")

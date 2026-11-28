@@ -1,0 +1,1724 @@
+{
+	"aggregate_distributions": {
+		"CHF": {
+			"action_family_counts": {
+				"DRIVE": 43,
+				"DRIVE_AND_KICK": 31,
+				"ISOLATION": 25,
+				"OFF_BALL_SCREEN": 41,
+				"PICK_AND_ROLL": 30,
+				"POST": 51
+			},
+			"action_family_share_pct": {
+				"DRIVE": 19.4570135746606,
+				"DRIVE_AND_KICK": 14.027149321267,
+				"ISOLATION": 11.3122171945701,
+				"OFF_BALL_SCREEN": 18.552036199095,
+				"PICK_AND_ROLL": 13.5746606334842,
+				"POST": 23.0769230769231
+			},
+			"metric_distributions": {
+				"assists": {
+					"max": 60.0,
+					"mean": 60.0,
+					"median": 60.0,
+					"min": 60.0,
+					"n": 1,
+					"p10": 60.0,
+					"p25": 60.0,
+					"p75": 60.0,
+					"p90": 60.0
+				},
+				"average_possession_seconds": {
+					"max": 7.84535655058043,
+					"mean": 7.84535655058043,
+					"median": 7.84535655058043,
+					"min": 7.84535655058043,
+					"n": 1,
+					"p10": 7.84535655058043,
+					"p25": 7.84535655058043,
+					"p75": 7.84535655058043,
+					"p90": 7.84535655058043
+				},
+				"average_settled_possession_seconds": {
+					"max": 7.87342995169082,
+					"mean": 7.87342995169082,
+					"median": 7.87342995169082,
+					"min": 7.87342995169082,
+					"n": 1,
+					"p10": 7.87342995169082,
+					"p25": 7.87342995169082,
+					"p75": 7.87342995169082,
+					"p90": 7.87342995169082
+				},
+				"average_time_to_first_action_sample_count": {
+					"max": 201.0,
+					"mean": 201.0,
+					"median": 201.0,
+					"min": 201.0,
+					"n": 1,
+					"p10": 201.0,
+					"p25": 201.0,
+					"p75": 201.0,
+					"p90": 201.0
+				},
+				"average_time_to_first_action_seconds": {
+					"max": 4.46832504145937,
+					"mean": 4.46832504145937,
+					"median": 4.46832504145937,
+					"min": 4.46832504145937,
+					"n": 1,
+					"p10": 4.46832504145937,
+					"p25": 4.46832504145937,
+					"p75": 4.46832504145937,
+					"p90": 4.46832504145937
+				},
+				"average_time_to_halfcourt_sample_count": {
+					"max": 201.0,
+					"mean": 201.0,
+					"median": 201.0,
+					"min": 201.0,
+					"n": 1,
+					"p10": 201.0,
+					"p25": 201.0,
+					"p75": 201.0,
+					"p90": 201.0
+				},
+				"average_time_to_halfcourt_seconds": {
+					"max": 2.50190713101161,
+					"mean": 2.50190713101161,
+					"median": 2.50190713101161,
+					"min": 2.50190713101161,
+					"n": 1,
+					"p10": 2.50190713101161,
+					"p25": 2.50190713101161,
+					"p75": 2.50190713101161,
+					"p90": 2.50190713101161
+				},
+				"average_transition_possession_seconds": {
+					"max": 7.78386243386243,
+					"mean": 7.78386243386243,
+					"median": 7.78386243386243,
+					"min": 7.78386243386243,
+					"n": 1,
+					"p10": 7.78386243386243,
+					"p25": 7.78386243386243,
+					"p75": 7.78386243386243,
+					"p90": 7.78386243386243
+				},
+				"blocks": {
+					"max": 18.0,
+					"mean": 18.0,
+					"median": 18.0,
+					"min": 18.0,
+					"n": 1,
+					"p10": 18.0,
+					"p25": 18.0,
+					"p75": 18.0,
+					"p90": 18.0
+				},
+				"defensive_rebounds": {
+					"max": 55.0,
+					"mean": 55.0,
+					"median": 55.0,
+					"min": 55.0,
+					"n": 1,
+					"p10": 55.0,
+					"p25": 55.0,
+					"p75": 55.0,
+					"p90": 55.0
+				},
+				"fg_pct": {
+					"max": 55.4112554112554,
+					"mean": 55.4112554112554,
+					"median": 55.4112554112554,
+					"min": 55.4112554112554,
+					"n": 1,
+					"p10": 55.4112554112554,
+					"p25": 55.4112554112554,
+					"p75": 55.4112554112554,
+					"p90": 55.4112554112554
+				},
+				"fga": {
+					"max": 231.0,
+					"mean": 231.0,
+					"median": 231.0,
+					"min": 231.0,
+					"n": 1,
+					"p10": 231.0,
+					"p25": 231.0,
+					"p75": 231.0,
+					"p90": 231.0
+				},
+				"first_action_terminal_pct": {
+					"max": 91.5422885572139,
+					"mean": 91.5422885572139,
+					"median": 91.5422885572139,
+					"min": 91.5422885572139,
+					"n": 1,
+					"p10": 91.5422885572139,
+					"p25": 91.5422885572139,
+					"p75": 91.5422885572139,
+					"p90": 91.5422885572139
+				},
+				"fouls": {
+					"max": 29.0,
+					"mean": 29.0,
+					"median": 29.0,
+					"min": 29.0,
+					"n": 1,
+					"p10": 29.0,
+					"p25": 29.0,
+					"p75": 29.0,
+					"p90": 29.0
+				},
+				"ft_pct": {
+					"max": 86.8421052631579,
+					"mean": 86.8421052631579,
+					"median": 86.8421052631579,
+					"min": 86.8421052631579,
+					"n": 1,
+					"p10": 86.8421052631579,
+					"p25": 86.8421052631579,
+					"p75": 86.8421052631579,
+					"p90": 86.8421052631579
+				},
+				"fta": {
+					"max": 38.0,
+					"mean": 38.0,
+					"median": 38.0,
+					"min": 38.0,
+					"n": 1,
+					"p10": 38.0,
+					"p25": 38.0,
+					"p75": 38.0,
+					"p90": 38.0
+				},
+				"median_possession_seconds": {
+					"max": 7.45,
+					"mean": 7.45,
+					"median": 7.45,
+					"min": 7.45,
+					"n": 1,
+					"p10": 7.45,
+					"p25": 7.45,
+					"p75": 7.45,
+					"p90": 7.45
+				},
+				"offensive_rebounds": {
+					"max": 53.0,
+					"mean": 53.0,
+					"median": 53.0,
+					"min": 53.0,
+					"n": 1,
+					"p10": 53.0,
+					"p25": 53.0,
+					"p75": 53.0,
+					"p90": 53.0
+				},
+				"points_in_paint_rim_proxy": {
+					"max": 250.0,
+					"mean": 250.0,
+					"median": 250.0,
+					"min": 250.0,
+					"n": 1,
+					"p10": 250.0,
+					"p25": 250.0,
+					"p75": 250.0,
+					"p90": 250.0
+				},
+				"points_per_100_possessions": {
+					"max": 143.781094527363,
+					"mean": 143.781094527363,
+					"median": 143.781094527363,
+					"min": 143.781094527363,
+					"n": 1,
+					"p10": 143.781094527363,
+					"p25": 143.781094527363,
+					"p75": 143.781094527363,
+					"p90": 143.781094527363
+				},
+				"possessions": {
+					"max": 201.0,
+					"mean": 201.0,
+					"median": 201.0,
+					"min": 201.0,
+					"n": 1,
+					"p10": 201.0,
+					"p25": 201.0,
+					"p75": 201.0,
+					"p90": 201.0
+				},
+				"secondary_action_pct": {
+					"max": 7.46268656716418,
+					"mean": 7.46268656716418,
+					"median": 7.46268656716418,
+					"min": 7.46268656716418,
+					"n": 1,
+					"p10": 7.46268656716418,
+					"p25": 7.46268656716418,
+					"p75": 7.46268656716418,
+					"p90": 7.46268656716418
+				},
+				"steals": {
+					"max": 8.0,
+					"mean": 8.0,
+					"median": 8.0,
+					"min": 8.0,
+					"n": 1,
+					"p10": 8.0,
+					"p25": 8.0,
+					"p75": 8.0,
+					"p90": 8.0
+				},
+				"third_plus_action_pct": {
+					"max": 0.995024875621891,
+					"mean": 0.995024875621891,
+					"median": 0.995024875621891,
+					"min": 0.995024875621891,
+					"n": 1,
+					"p10": 0.995024875621891,
+					"p25": 0.995024875621891,
+					"p75": 0.995024875621891,
+					"p90": 0.995024875621891
+				},
+				"three_point_attempts": {
+					"max": 1.0,
+					"mean": 1.0,
+					"median": 1.0,
+					"min": 1.0,
+					"n": 1,
+					"p10": 1.0,
+					"p25": 1.0,
+					"p75": 1.0,
+					"p90": 1.0
+				},
+				"three_point_pct": {
+					"max": 0.0,
+					"mean": 0.0,
+					"median": 0.0,
+					"min": 0.0,
+					"n": 1,
+					"p10": 0.0,
+					"p25": 0.0,
+					"p75": 0.0,
+					"p90": 0.0
+				},
+				"transition_possessions": {
+					"max": 63.0,
+					"mean": 63.0,
+					"median": 63.0,
+					"min": 63.0,
+					"n": 1,
+					"p10": 63.0,
+					"p25": 63.0,
+					"p75": 63.0,
+					"p90": 63.0
+				},
+				"turnovers": {
+					"max": 10.0,
+					"mean": 10.0,
+					"median": 10.0,
+					"min": 10.0,
+					"n": 1,
+					"p10": 10.0,
+					"p25": 10.0,
+					"p75": 10.0,
+					"p90": 10.0
+				}
+			},
+			"shot_contest_counts": {
+				"contested": 44,
+				"heavy_contest": 181,
+				"light_contest": 10,
+				"open": 5,
+				"unknown": 0
+			},
+			"shot_contest_share_pct": {
+				"contested": 18.3333333333333,
+				"heavy_contest": 75.4166666666667,
+				"light_contest": 4.16666666666667,
+				"open": 2.08333333333333,
+				"unknown": 0.0
+			},
+			"shot_creation_counts": {
+				"drive": 197,
+				"drive_and_kick": 2,
+				"putback": 41
+			},
+			"shot_creation_share_pct": {
+				"drive": 82.0833333333333,
+				"drive_and_kick": 0.833333333333333,
+				"putback": 17.0833333333333
+			},
+			"shot_zone_counts": {
+				"corner_three": 0,
+				"left_corner_three": 0,
+				"left_wing_three": 0,
+				"midrange": 3,
+				"right_corner_three": 0,
+				"right_wing_three": 0,
+				"rim": 236,
+				"three": 0,
+				"top_three": 1,
+				"unknown": 0,
+				"wing_three": 0
+			},
+			"shot_zone_share_pct": {
+				"corner_three": 0.0,
+				"left_corner_three": 0.0,
+				"left_wing_three": 0.0,
+				"midrange": 1.25,
+				"right_corner_three": 0.0,
+				"right_wing_three": 0.0,
+				"rim": 98.3333333333333,
+				"three": 0.0,
+				"top_three": 0.416666666666667,
+				"unknown": 0.0,
+				"wing_three": 0.0
+			}
+		},
+		"KYW": {
+			"action_family_counts": {
+				"DRIVE": 45,
+				"DRIVE_AND_KICK": 32,
+				"ISOLATION": 29,
+				"OFF_BALL_SCREEN": 18,
+				"PICK_AND_ROLL": 48,
+				"POST": 44
+			},
+			"action_family_share_pct": {
+				"DRIVE": 20.8333333333333,
+				"DRIVE_AND_KICK": 14.8148148148148,
+				"ISOLATION": 13.4259259259259,
+				"OFF_BALL_SCREEN": 8.33333333333333,
+				"PICK_AND_ROLL": 22.2222222222222,
+				"POST": 20.3703703703704
+			},
+			"metric_distributions": {
+				"assists": {
+					"max": 49.0,
+					"mean": 49.0,
+					"median": 49.0,
+					"min": 49.0,
+					"n": 1,
+					"p10": 49.0,
+					"p25": 49.0,
+					"p75": 49.0,
+					"p90": 49.0
+				},
+				"average_possession_seconds": {
+					"max": 7.98175787728027,
+					"mean": 7.98175787728027,
+					"median": 7.98175787728027,
+					"min": 7.98175787728027,
+					"n": 1,
+					"p10": 7.98175787728027,
+					"p25": 7.98175787728027,
+					"p75": 7.98175787728027,
+					"p90": 7.98175787728027
+				},
+				"average_settled_possession_seconds": {
+					"max": 8.11786570743405,
+					"mean": 8.11786570743405,
+					"median": 8.11786570743405,
+					"min": 8.11786570743405,
+					"n": 1,
+					"p10": 8.11786570743405,
+					"p25": 8.11786570743405,
+					"p75": 8.11786570743405,
+					"p90": 8.11786570743405
+				},
+				"average_time_to_first_action_sample_count": {
+					"max": 200.0,
+					"mean": 200.0,
+					"median": 200.0,
+					"min": 200.0,
+					"n": 1,
+					"p10": 200.0,
+					"p25": 200.0,
+					"p75": 200.0,
+					"p90": 200.0
+				},
+				"average_time_to_first_action_seconds": {
+					"max": 4.63708333333334,
+					"mean": 4.63708333333334,
+					"median": 4.63708333333334,
+					"min": 4.63708333333334,
+					"n": 1,
+					"p10": 4.63708333333334,
+					"p25": 4.63708333333334,
+					"p75": 4.63708333333334,
+					"p90": 4.63708333333334
+				},
+				"average_time_to_halfcourt_sample_count": {
+					"max": 201.0,
+					"mean": 201.0,
+					"median": 201.0,
+					"min": 201.0,
+					"n": 1,
+					"p10": 201.0,
+					"p25": 201.0,
+					"p75": 201.0,
+					"p90": 201.0
+				},
+				"average_time_to_halfcourt_seconds": {
+					"max": 2.58864013266998,
+					"mean": 2.58864013266998,
+					"median": 2.58864013266998,
+					"min": 2.58864013266998,
+					"n": 1,
+					"p10": 2.58864013266998,
+					"p25": 2.58864013266998,
+					"p75": 2.58864013266998,
+					"p90": 2.58864013266998
+				},
+				"average_transition_possession_seconds": {
+					"max": 7.6766129032258,
+					"mean": 7.6766129032258,
+					"median": 7.6766129032258,
+					"min": 7.6766129032258,
+					"n": 1,
+					"p10": 7.6766129032258,
+					"p25": 7.6766129032258,
+					"p75": 7.6766129032258,
+					"p90": 7.6766129032258
+				},
+				"blocks": {
+					"max": 15.0,
+					"mean": 15.0,
+					"median": 15.0,
+					"min": 15.0,
+					"n": 1,
+					"p10": 15.0,
+					"p25": 15.0,
+					"p75": 15.0,
+					"p90": 15.0
+				},
+				"defensive_rebounds": {
+					"max": 53.0,
+					"mean": 53.0,
+					"median": 53.0,
+					"min": 53.0,
+					"n": 1,
+					"p10": 53.0,
+					"p25": 53.0,
+					"p75": 53.0,
+					"p90": 53.0
+				},
+				"fg_pct": {
+					"max": 51.6260162601626,
+					"mean": 51.6260162601626,
+					"median": 51.6260162601626,
+					"min": 51.6260162601626,
+					"n": 1,
+					"p10": 51.6260162601626,
+					"p25": 51.6260162601626,
+					"p75": 51.6260162601626,
+					"p90": 51.6260162601626
+				},
+				"fga": {
+					"max": 246.0,
+					"mean": 246.0,
+					"median": 246.0,
+					"min": 246.0,
+					"n": 1,
+					"p10": 246.0,
+					"p25": 246.0,
+					"p75": 246.0,
+					"p90": 246.0
+				},
+				"first_action_terminal_pct": {
+					"max": 92.5373134328358,
+					"mean": 92.5373134328358,
+					"median": 92.5373134328358,
+					"min": 92.5373134328358,
+					"n": 1,
+					"p10": 92.5373134328358,
+					"p25": 92.5373134328358,
+					"p75": 92.5373134328358,
+					"p90": 92.5373134328358
+				},
+				"fouls": {
+					"max": 36.0,
+					"mean": 36.0,
+					"median": 36.0,
+					"min": 36.0,
+					"n": 1,
+					"p10": 36.0,
+					"p25": 36.0,
+					"p75": 36.0,
+					"p90": 36.0
+				},
+				"ft_pct": {
+					"max": 86.1111111111111,
+					"mean": 86.1111111111111,
+					"median": 86.1111111111111,
+					"min": 86.1111111111111,
+					"n": 1,
+					"p10": 86.1111111111111,
+					"p25": 86.1111111111111,
+					"p75": 86.1111111111111,
+					"p90": 86.1111111111111
+				},
+				"fta": {
+					"max": 36.0,
+					"mean": 36.0,
+					"median": 36.0,
+					"min": 36.0,
+					"n": 1,
+					"p10": 36.0,
+					"p25": 36.0,
+					"p75": 36.0,
+					"p90": 36.0
+				},
+				"median_possession_seconds": {
+					"max": 7.66666666666667,
+					"mean": 7.66666666666667,
+					"median": 7.66666666666667,
+					"min": 7.66666666666667,
+					"n": 1,
+					"p10": 7.66666666666667,
+					"p25": 7.66666666666667,
+					"p75": 7.66666666666667,
+					"p90": 7.66666666666667
+				},
+				"offensive_rebounds": {
+					"max": 67.0,
+					"mean": 67.0,
+					"median": 67.0,
+					"min": 67.0,
+					"n": 1,
+					"p10": 67.0,
+					"p25": 67.0,
+					"p75": 67.0,
+					"p90": 67.0
+				},
+				"points_in_paint_rim_proxy": {
+					"max": 250.0,
+					"mean": 250.0,
+					"median": 250.0,
+					"min": 250.0,
+					"n": 1,
+					"p10": 250.0,
+					"p25": 250.0,
+					"p75": 250.0,
+					"p90": 250.0
+				},
+				"points_per_100_possessions": {
+					"max": 142.786069651741,
+					"mean": 142.786069651741,
+					"median": 142.786069651741,
+					"min": 142.786069651741,
+					"n": 1,
+					"p10": 142.786069651741,
+					"p25": 142.786069651741,
+					"p75": 142.786069651741,
+					"p90": 142.786069651741
+				},
+				"possessions": {
+					"max": 201.0,
+					"mean": 201.0,
+					"median": 201.0,
+					"min": 201.0,
+					"n": 1,
+					"p10": 201.0,
+					"p25": 201.0,
+					"p75": 201.0,
+					"p90": 201.0
+				},
+				"secondary_action_pct": {
+					"max": 6.96517412935323,
+					"mean": 6.96517412935323,
+					"median": 6.96517412935323,
+					"min": 6.96517412935323,
+					"n": 1,
+					"p10": 6.96517412935323,
+					"p25": 6.96517412935323,
+					"p75": 6.96517412935323,
+					"p90": 6.96517412935323
+				},
+				"steals": {
+					"max": 9.0,
+					"mean": 9.0,
+					"median": 9.0,
+					"min": 9.0,
+					"n": 1,
+					"p10": 9.0,
+					"p25": 9.0,
+					"p75": 9.0,
+					"p90": 9.0
+				},
+				"third_plus_action_pct": {
+					"max": 0.497512437810945,
+					"mean": 0.497512437810945,
+					"median": 0.497512437810945,
+					"min": 0.497512437810945,
+					"n": 1,
+					"p10": 0.497512437810945,
+					"p25": 0.497512437810945,
+					"p75": 0.497512437810945,
+					"p90": 0.497512437810945
+				},
+				"three_point_attempts": {
+					"max": 3.0,
+					"mean": 3.0,
+					"median": 3.0,
+					"min": 3.0,
+					"n": 1,
+					"p10": 3.0,
+					"p25": 3.0,
+					"p75": 3.0,
+					"p90": 3.0
+				},
+				"three_point_pct": {
+					"max": 66.6666666666667,
+					"mean": 66.6666666666667,
+					"median": 66.6666666666667,
+					"min": 66.6666666666667,
+					"n": 1,
+					"p10": 66.6666666666667,
+					"p25": 66.6666666666667,
+					"p75": 66.6666666666667,
+					"p90": 66.6666666666667
+				},
+				"transition_possessions": {
+					"max": 62.0,
+					"mean": 62.0,
+					"median": 62.0,
+					"min": 62.0,
+					"n": 1,
+					"p10": 62.0,
+					"p25": 62.0,
+					"p75": 62.0,
+					"p90": 62.0
+				},
+				"turnovers": {
+					"max": 10.0,
+					"mean": 10.0,
+					"median": 10.0,
+					"min": 10.0,
+					"n": 1,
+					"p10": 10.0,
+					"p25": 10.0,
+					"p75": 10.0,
+					"p90": 10.0
+				}
+			},
+			"shot_contest_counts": {
+				"contested": 28,
+				"heavy_contest": 207,
+				"light_contest": 13,
+				"open": 5,
+				"unknown": 0
+			},
+			"shot_contest_share_pct": {
+				"contested": 11.0671936758893,
+				"heavy_contest": 81.8181818181818,
+				"light_contest": 5.13833992094862,
+				"open": 1.97628458498024,
+				"unknown": 0.0
+			},
+			"shot_creation_counts": {
+				"drive": 197,
+				"drive_and_kick": 1,
+				"putback": 55
+			},
+			"shot_creation_share_pct": {
+				"drive": 77.8656126482213,
+				"drive_and_kick": 0.395256916996047,
+				"putback": 21.7391304347826
+			},
+			"shot_zone_counts": {
+				"corner_three": 0,
+				"left_corner_three": 0,
+				"left_wing_three": 0,
+				"midrange": 0,
+				"right_corner_three": 0,
+				"right_wing_three": 0,
+				"rim": 250,
+				"three": 0,
+				"top_three": 3,
+				"unknown": 0,
+				"wing_three": 0
+			},
+			"shot_zone_share_pct": {
+				"corner_three": 0.0,
+				"left_corner_three": 0.0,
+				"left_wing_three": 0.0,
+				"midrange": 0.0,
+				"right_corner_three": 0.0,
+				"right_wing_three": 0.0,
+				"rim": 98.8142292490119,
+				"three": 0.0,
+				"top_three": 1.18577075098814,
+				"unknown": 0.0,
+				"wing_three": 0.0
+			}
+		},
+		"player_usage_distributions": {
+			"CHF": {
+				"birdla01": {
+					"player_name": "Larry Bird",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 29.96,
+						"mean": 29.96,
+						"median": 29.96,
+						"min": 29.96,
+						"n": 1,
+						"p10": 29.96,
+						"p25": 29.96,
+						"p75": 29.96,
+						"p90": 29.96
+					},
+					"usage_share_pct": {
+						"max": 11.6250194009002,
+						"mean": 11.6250194009002,
+						"median": 11.6250194009002,
+						"min": 11.6250194009002,
+						"n": 1,
+						"p10": 11.6250194009002,
+						"p25": 11.6250194009002,
+						"p75": 11.6250194009002,
+						"p90": 11.6250194009002
+					}
+				},
+				"castlst01": {
+					"player_name": "Stephon Castle",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 28.0,
+						"mean": 28.0,
+						"median": 28.0,
+						"min": 28.0,
+						"n": 1,
+						"p10": 28.0,
+						"p25": 28.0,
+						"p75": 28.0,
+						"p90": 28.0
+					},
+					"usage_share_pct": {
+						"max": 10.8645041129908,
+						"mean": 10.8645041129908,
+						"median": 10.8645041129908,
+						"min": 10.8645041129908,
+						"n": 1,
+						"p10": 10.8645041129908,
+						"p25": 10.8645041129908,
+						"p75": 10.8645041129908,
+						"p90": 10.8645041129908
+					}
+				},
+				"collijo01": {
+					"player_name": "John Collins",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 30.96,
+						"mean": 30.96,
+						"median": 30.96,
+						"min": 30.96,
+						"n": 1,
+						"p10": 30.96,
+						"p25": 30.96,
+						"p75": 30.96,
+						"p90": 30.96
+					},
+					"usage_share_pct": {
+						"max": 12.0130374049356,
+						"mean": 12.0130374049356,
+						"median": 12.0130374049356,
+						"min": 12.0130374049356,
+						"n": 1,
+						"p10": 12.0130374049356,
+						"p25": 12.0130374049356,
+						"p75": 12.0130374049356,
+						"p90": 12.0130374049356
+					}
+				},
+				"greenda02": {
+					"player_name": "Danny Green",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 8.44,
+						"mean": 8.44,
+						"median": 8.44,
+						"min": 8.44,
+						"n": 1,
+						"p10": 8.44,
+						"p25": 8.44,
+						"p75": 8.44,
+						"p90": 8.44
+					},
+					"usage_share_pct": {
+						"max": 3.27487195405867,
+						"mean": 3.27487195405867,
+						"median": 3.27487195405867,
+						"min": 3.27487195405867,
+						"n": 1,
+						"p10": 3.27487195405867,
+						"p25": 3.27487195405867,
+						"p75": 3.27487195405867,
+						"p90": 3.27487195405867
+					}
+				},
+				"harrial01": {
+					"player_name": "Al Harrington",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 12.0,
+						"mean": 12.0,
+						"median": 12.0,
+						"min": 12.0,
+						"n": 1,
+						"p10": 12.0,
+						"p25": 12.0,
+						"p75": 12.0,
+						"p90": 12.0
+					},
+					"usage_share_pct": {
+						"max": 4.65621604842465,
+						"mean": 4.65621604842465,
+						"median": 4.65621604842465,
+						"min": 4.65621604842465,
+						"n": 1,
+						"p10": 4.65621604842465,
+						"p25": 4.65621604842465,
+						"p75": 4.65621604842465,
+						"p90": 4.65621604842465
+					}
+				},
+				"jordami01": {
+					"player_name": "Michael Jordan",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 22.96,
+						"mean": 22.96,
+						"median": 22.96,
+						"min": 22.96,
+						"n": 1,
+						"p10": 22.96,
+						"p25": 22.96,
+						"p75": 22.96,
+						"p90": 22.96
+					},
+					"usage_share_pct": {
+						"max": 8.90889337265249,
+						"mean": 8.90889337265249,
+						"median": 8.90889337265249,
+						"min": 8.90889337265249,
+						"n": 1,
+						"p10": 8.90889337265249,
+						"p25": 8.90889337265249,
+						"p75": 8.90889337265249,
+						"p90": 8.90889337265249
+					}
+				},
+				"mccolcj01": {
+					"player_name": "CJ McCollum",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 89.64,
+						"mean": 89.64,
+						"median": 89.64,
+						"min": 89.64,
+						"n": 1,
+						"p10": 89.64,
+						"p25": 89.64,
+						"p75": 89.64,
+						"p90": 89.64
+					},
+					"usage_share_pct": {
+						"max": 34.7819338817321,
+						"mean": 34.7819338817321,
+						"median": 34.7819338817321,
+						"min": 34.7819338817321,
+						"n": 1,
+						"p10": 34.7819338817321,
+						"p25": 34.7819338817321,
+						"p75": 34.7819338817321,
+						"p90": 34.7819338817321
+					}
+				},
+				"onealsh01": {
+					"player_name": "Shaquille O'Neal",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 8.0,
+						"mean": 8.0,
+						"median": 8.0,
+						"min": 8.0,
+						"n": 1,
+						"p10": 8.0,
+						"p25": 8.0,
+						"p75": 8.0,
+						"p90": 8.0
+					},
+					"usage_share_pct": {
+						"max": 3.1041440322831,
+						"mean": 3.1041440322831,
+						"median": 3.1041440322831,
+						"min": 3.1041440322831,
+						"n": 1,
+						"p10": 3.1041440322831,
+						"p25": 3.1041440322831,
+						"p75": 3.1041440322831,
+						"p90": 3.1041440322831
+					}
+				},
+				"schrede01": {
+					"player_name": "Detlef Schrempf",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 10.44,
+						"mean": 10.44,
+						"median": 10.44,
+						"min": 10.44,
+						"n": 1,
+						"p10": 10.44,
+						"p25": 10.44,
+						"p75": 10.44,
+						"p90": 10.44
+					},
+					"usage_share_pct": {
+						"max": 4.05090796212944,
+						"mean": 4.05090796212944,
+						"median": 4.05090796212944,
+						"min": 4.05090796212944,
+						"n": 1,
+						"p10": 4.05090796212944,
+						"p25": 4.05090796212944,
+						"p75": 4.05090796212944,
+						"p90": 4.05090796212944
+					}
+				},
+				"wallaca01": {
+					"player_name": "Cason Wallace",
+					"team_code": "CHF",
+					"usage_events_per_game": {
+						"max": 17.32,
+						"mean": 17.32,
+						"median": 17.32,
+						"min": 17.32,
+						"n": 1,
+						"p10": 17.32,
+						"p25": 17.32,
+						"p75": 17.32,
+						"p90": 17.32
+					},
+					"usage_share_pct": {
+						"max": 6.72047182989291,
+						"mean": 6.72047182989291,
+						"median": 6.72047182989291,
+						"min": 6.72047182989291,
+						"n": 1,
+						"p10": 6.72047182989291,
+						"p25": 6.72047182989291,
+						"p75": 6.72047182989291,
+						"p90": 6.72047182989291
+					}
+				}
+			},
+			"KYW": {
+				"bryanko01": {
+					"player_name": "Kobe Bryant",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 45.2,
+						"mean": 45.2,
+						"median": 45.2,
+						"min": 45.2,
+						"n": 1,
+						"p10": 45.2,
+						"p25": 45.2,
+						"p75": 45.2,
+						"p90": 45.2
+					},
+					"usage_share_pct": {
+						"max": 16.627427898764,
+						"mean": 16.627427898764,
+						"median": 16.627427898764,
+						"min": 16.627427898764,
+						"n": 1,
+						"p10": 16.627427898764,
+						"p25": 16.627427898764,
+						"p75": 16.627427898764,
+						"p90": 16.627427898764
+					}
+				},
+				"denglu01": {
+					"player_name": "Luol Deng",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 15.0,
+						"mean": 15.0,
+						"median": 15.0,
+						"min": 15.0,
+						"n": 1,
+						"p10": 15.0,
+						"p25": 15.0,
+						"p75": 15.0,
+						"p90": 15.0
+					},
+					"usage_share_pct": {
+						"max": 5.51795173631548,
+						"mean": 5.51795173631548,
+						"median": 5.51795173631548,
+						"min": 5.51795173631548,
+						"n": 1,
+						"p10": 5.51795173631548,
+						"p25": 5.51795173631548,
+						"p75": 5.51795173631548,
+						"p90": 5.51795173631548
+					}
+				},
+				"duncati01": {
+					"player_name": "Tim Duncan",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 34.96,
+						"mean": 34.96,
+						"median": 34.96,
+						"min": 34.96,
+						"n": 1,
+						"p10": 34.96,
+						"p25": 34.96,
+						"p75": 34.96,
+						"p90": 34.96
+					},
+					"usage_share_pct": {
+						"max": 12.8605061801059,
+						"mean": 12.8605061801059,
+						"median": 12.8605061801059,
+						"min": 12.8605061801059,
+						"n": 1,
+						"p10": 12.8605061801059,
+						"p25": 12.8605061801059,
+						"p75": 12.8605061801059,
+						"p90": 12.8605061801059
+					}
+				},
+				"ehlocr01": {
+					"player_name": "Craig Ehlo",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 6.0,
+						"mean": 6.0,
+						"median": 6.0,
+						"min": 6.0,
+						"n": 1,
+						"p10": 6.0,
+						"p25": 6.0,
+						"p75": 6.0,
+						"p90": 6.0
+					},
+					"usage_share_pct": {
+						"max": 2.20718069452619,
+						"mean": 2.20718069452619,
+						"median": 2.20718069452619,
+						"min": 2.20718069452619,
+						"n": 1,
+						"p10": 2.20718069452619,
+						"p25": 2.20718069452619,
+						"p75": 2.20718069452619,
+						"p90": 2.20718069452619
+					}
+				},
+				"jonesed02": {
+					"player_name": "Eddie Jones",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 29.88,
+						"mean": 29.88,
+						"median": 29.88,
+						"min": 29.88,
+						"n": 1,
+						"p10": 29.88,
+						"p25": 29.88,
+						"p75": 29.88,
+						"p90": 29.88
+					},
+					"usage_share_pct": {
+						"max": 10.9917598587404,
+						"mean": 10.9917598587404,
+						"median": 10.9917598587404,
+						"min": 10.9917598587404,
+						"n": 1,
+						"p10": 10.9917598587404,
+						"p25": 10.9917598587404,
+						"p75": 10.9917598587404,
+						"p90": 10.9917598587404
+					}
+				},
+				"lavinza01": {
+					"player_name": "Zach LaVine",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 33.44,
+						"mean": 33.44,
+						"median": 33.44,
+						"min": 33.44,
+						"n": 1,
+						"p10": 33.44,
+						"p25": 33.44,
+						"p75": 33.44,
+						"p90": 33.44
+					},
+					"usage_share_pct": {
+						"max": 12.3013537374926,
+						"mean": 12.3013537374926,
+						"median": 12.3013537374926,
+						"min": 12.3013537374926,
+						"n": 1,
+						"p10": 12.3013537374926,
+						"p25": 12.3013537374926,
+						"p75": 12.3013537374926,
+						"p90": 12.3013537374926
+					}
+				},
+				"oaklech01": {
+					"player_name": "Charles Oakley",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 27.32,
+						"mean": 27.32,
+						"median": 27.32,
+						"min": 27.32,
+						"n": 1,
+						"p10": 27.32,
+						"p25": 27.32,
+						"p75": 27.32,
+						"p90": 27.32
+					},
+					"usage_share_pct": {
+						"max": 10.0500294290759,
+						"mean": 10.0500294290759,
+						"median": 10.0500294290759,
+						"min": 10.0500294290759,
+						"n": 1,
+						"p10": 10.0500294290759,
+						"p25": 10.0500294290759,
+						"p75": 10.0500294290759,
+						"p90": 10.0500294290759
+					}
+				},
+				"olajuha01": {
+					"player_name": "Hakeem Olajuwon",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 24.08,
+						"mean": 24.08,
+						"median": 24.08,
+						"min": 24.08,
+						"n": 1,
+						"p10": 24.08,
+						"p25": 24.08,
+						"p75": 24.08,
+						"p90": 24.08
+					},
+					"usage_share_pct": {
+						"max": 8.85815185403178,
+						"mean": 8.85815185403178,
+						"median": 8.85815185403178,
+						"min": 8.85815185403178,
+						"n": 1,
+						"p10": 8.85815185403178,
+						"p25": 8.85815185403178,
+						"p75": 8.85815185403178,
+						"p90": 8.85815185403178
+					}
+				},
+				"thompam01": {
+					"player_name": "Amen Thompson",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 24.32,
+						"mean": 24.32,
+						"median": 24.32,
+						"min": 24.32,
+						"n": 1,
+						"p10": 24.32,
+						"p25": 24.32,
+						"p75": 24.32,
+						"p90": 24.32
+					},
+					"usage_share_pct": {
+						"max": 8.94643908181283,
+						"mean": 8.94643908181283,
+						"median": 8.94643908181283,
+						"min": 8.94643908181283,
+						"n": 1,
+						"p10": 8.94643908181283,
+						"p25": 8.94643908181283,
+						"p75": 8.94643908181283,
+						"p90": 8.94643908181283
+					}
+				},
+				"waltobi01": {
+					"player_name": "Bill Walton",
+					"team_code": "KYW",
+					"usage_events_per_game": {
+						"max": 31.64,
+						"mean": 31.64,
+						"median": 31.64,
+						"min": 31.64,
+						"n": 1,
+						"p10": 31.64,
+						"p25": 31.64,
+						"p75": 31.64,
+						"p90": 31.64
+					},
+					"usage_share_pct": {
+						"max": 11.6391995291348,
+						"mean": 11.6391995291348,
+						"median": 11.6391995291348,
+						"min": 11.6391995291348,
+						"n": 1,
+						"p10": 11.6391995291348,
+						"p25": 11.6391995291348,
+						"p75": 11.6391995291348,
+						"p90": 11.6391995291348
+					}
+				}
+			}
+		}
+	},
+	"metadata": {
+		"balance_constants_changed_for_run": false,
+		"contest_definition": "Contested: contest >= 0.50; open: contest <= 0.25; otherwise moderate. Thresholds use the resolver's contest value.",
+		"duration_unit": "60 Hz simulation ticks / 60",
+		"first_seed": 8126001,
+		"home_away_assignment": "alternated each game",
+		"last_seed": 8126001,
+		"overtime_policy": "unlimited_until_winner",
+		"player_usage_definition": "FGA + 0.44 * FTA + turnovers; usage share is the player's value divided by team total.",
+		"points_in_paint_definition": "Rim-shot points only (shot family 'rim'); conservative proxy because exact scoring-zone coordinates are not recorded.",
+		"possession_definition": "A new possession begins on a team control change; retained offensive rebounds continue the possession. Period changes without a control-change event start a new possession.",
+		"regulation_period_minutes": 12,
+		"resolution_audit_definition": "Per-game authoritative proposal, evaluation, and commit counts for shots, shot/drive fouls, pass risks, rebounds, and free throws.",
+		"rules": "RulesConfig.authentic()",
+		"sample_count": 1,
+		"shot_zone_definition": "Detailed court geometry zone when recorded; legacy outcomes fall back to rim, midrange, or three.",
+		"transition_definition": "Possessions entering TRANSITION after a live-ball control change; inbound and opening possessions are excluded."
+	},
+	"per_game": [
+		{
+			"away_team": "KYW",
+			"event_count": 2359,
+			"game": 1,
+			"home_team": "CHF",
+			"outcome_count": 1695,
+			"overtimes": 0,
+			"player_usage": {
+				"CHF": {
+					"birdla01": {
+						"player_name": "Larry Bird",
+						"team_code": "CHF",
+						"usage_events": 29.96,
+						"usage_share_pct": 11.6250194009002
+					},
+					"castlst01": {
+						"player_name": "Stephon Castle",
+						"team_code": "CHF",
+						"usage_events": 28.0,
+						"usage_share_pct": 10.8645041129908
+					},
+					"collijo01": {
+						"player_name": "John Collins",
+						"team_code": "CHF",
+						"usage_events": 30.96,
+						"usage_share_pct": 12.0130374049356
+					},
+					"greenda02": {
+						"player_name": "Danny Green",
+						"team_code": "CHF",
+						"usage_events": 8.44,
+						"usage_share_pct": 3.27487195405867
+					},
+					"harrial01": {
+						"player_name": "Al Harrington",
+						"team_code": "CHF",
+						"usage_events": 12.0,
+						"usage_share_pct": 4.65621604842465
+					},
+					"jordami01": {
+						"player_name": "Michael Jordan",
+						"team_code": "CHF",
+						"usage_events": 22.96,
+						"usage_share_pct": 8.90889337265249
+					},
+					"mccolcj01": {
+						"player_name": "CJ McCollum",
+						"team_code": "CHF",
+						"usage_events": 89.64,
+						"usage_share_pct": 34.7819338817321
+					},
+					"onealsh01": {
+						"player_name": "Shaquille O'Neal",
+						"team_code": "CHF",
+						"usage_events": 8.0,
+						"usage_share_pct": 3.1041440322831
+					},
+					"schrede01": {
+						"player_name": "Detlef Schrempf",
+						"team_code": "CHF",
+						"usage_events": 10.44,
+						"usage_share_pct": 4.05090796212944
+					},
+					"wallaca01": {
+						"player_name": "Cason Wallace",
+						"team_code": "CHF",
+						"usage_events": 17.32,
+						"usage_share_pct": 6.72047182989291
+					}
+				},
+				"KYW": {
+					"bryanko01": {
+						"player_name": "Kobe Bryant",
+						"team_code": "KYW",
+						"usage_events": 45.2,
+						"usage_share_pct": 16.627427898764
+					},
+					"denglu01": {
+						"player_name": "Luol Deng",
+						"team_code": "KYW",
+						"usage_events": 15.0,
+						"usage_share_pct": 5.51795173631548
+					},
+					"duncati01": {
+						"player_name": "Tim Duncan",
+						"team_code": "KYW",
+						"usage_events": 34.96,
+						"usage_share_pct": 12.8605061801059
+					},
+					"ehlocr01": {
+						"player_name": "Craig Ehlo",
+						"team_code": "KYW",
+						"usage_events": 6.0,
+						"usage_share_pct": 2.20718069452619
+					},
+					"jonesed02": {
+						"player_name": "Eddie Jones",
+						"team_code": "KYW",
+						"usage_events": 29.88,
+						"usage_share_pct": 10.9917598587404
+					},
+					"lavinza01": {
+						"player_name": "Zach LaVine",
+						"team_code": "KYW",
+						"usage_events": 33.44,
+						"usage_share_pct": 12.3013537374926
+					},
+					"oaklech01": {
+						"player_name": "Charles Oakley",
+						"team_code": "KYW",
+						"usage_events": 27.32,
+						"usage_share_pct": 10.0500294290759
+					},
+					"olajuha01": {
+						"player_name": "Hakeem Olajuwon",
+						"team_code": "KYW",
+						"usage_events": 24.08,
+						"usage_share_pct": 8.85815185403178
+					},
+					"thompam01": {
+						"player_name": "Amen Thompson",
+						"team_code": "KYW",
+						"usage_events": 24.32,
+						"usage_share_pct": 8.94643908181283
+					},
+					"waltobi01": {
+						"player_name": "Bill Walton",
+						"team_code": "KYW",
+						"usage_events": 31.64,
+						"usage_share_pct": 11.6391995291348
+					}
+				}
+			},
+			"resolution_audit": {
+				"drive_foul_evaluations": 413,
+				"duplicate_shot_rejections": 0,
+				"free_throw_commits": 74,
+				"non_shooting_foul_commits": 21,
+				"pass_commits": 528,
+				"pass_risk_evaluations": 253,
+				"rebound_commits": 228,
+				"rebound_proposals": 228,
+				"shot_commits": 493,
+				"shot_foul_commits": 44,
+				"shot_foul_evaluations": 485,
+				"shot_proposals": 493
+			},
+			"runtime_seconds": 128.501399,
+			"score": {
+				"CHF": 289,
+				"KYW": 287
+			},
+			"seed": 8126001,
+			"team_detail": {
+				"CHF": {
+					"action_family_counts": {
+						"DRIVE": 43,
+						"DRIVE_AND_KICK": 31,
+						"ISOLATION": 25,
+						"OFF_BALL_SCREEN": 41,
+						"PICK_AND_ROLL": 30,
+						"POST": 51
+					},
+					"player_usage": {
+						"birdla01": {
+							"player_name": "Larry Bird",
+							"team_code": "CHF",
+							"usage_events": 29.96,
+							"usage_share_pct": 11.6250194009002
+						},
+						"castlst01": {
+							"player_name": "Stephon Castle",
+							"team_code": "CHF",
+							"usage_events": 28.0,
+							"usage_share_pct": 10.8645041129908
+						},
+						"collijo01": {
+							"player_name": "John Collins",
+							"team_code": "CHF",
+							"usage_events": 30.96,
+							"usage_share_pct": 12.0130374049356
+						},
+						"greenda02": {
+							"player_name": "Danny Green",
+							"team_code": "CHF",
+							"usage_events": 8.44,
+							"usage_share_pct": 3.27487195405867
+						},
+						"harrial01": {
+							"player_name": "Al Harrington",
+							"team_code": "CHF",
+							"usage_events": 12.0,
+							"usage_share_pct": 4.65621604842465
+						},
+						"jordami01": {
+							"player_name": "Michael Jordan",
+							"team_code": "CHF",
+							"usage_events": 22.96,
+							"usage_share_pct": 8.90889337265249
+						},
+						"mccolcj01": {
+							"player_name": "CJ McCollum",
+							"team_code": "CHF",
+							"usage_events": 89.64,
+							"usage_share_pct": 34.7819338817321
+						},
+						"onealsh01": {
+							"player_name": "Shaquille O'Neal",
+							"team_code": "CHF",
+							"usage_events": 8.0,
+							"usage_share_pct": 3.1041440322831
+						},
+						"schrede01": {
+							"player_name": "Detlef Schrempf",
+							"team_code": "CHF",
+							"usage_events": 10.44,
+							"usage_share_pct": 4.05090796212944
+						},
+						"wallaca01": {
+							"player_name": "Cason Wallace",
+							"team_code": "CHF",
+							"usage_events": 17.32,
+							"usage_share_pct": 6.72047182989291
+						}
+					},
+					"shot_contest_counts": {
+						"contested": 44,
+						"heavy_contest": 181,
+						"light_contest": 10,
+						"open": 5,
+						"unknown": 0
+					},
+					"shot_creation_counts": {
+						"drive": 197,
+						"drive_and_kick": 2,
+						"putback": 41
+					},
+					"shot_zone_counts": {
+						"corner_three": 0,
+						"left_corner_three": 0,
+						"left_wing_three": 0,
+						"midrange": 3,
+						"right_corner_three": 0,
+						"right_wing_three": 0,
+						"rim": 236,
+						"three": 0,
+						"top_three": 1,
+						"unknown": 0,
+						"wing_three": 0
+					},
+					"usage_formula_team_total": 257.72
+				},
+				"KYW": {
+					"action_family_counts": {
+						"DRIVE": 45,
+						"DRIVE_AND_KICK": 32,
+						"ISOLATION": 29,
+						"OFF_BALL_SCREEN": 18,
+						"PICK_AND_ROLL": 48,
+						"POST": 44
+					},
+					"player_usage": {
+						"bryanko01": {
+							"player_name": "Kobe Bryant",
+							"team_code": "KYW",
+							"usage_events": 45.2,
+							"usage_share_pct": 16.627427898764
+						},
+						"denglu01": {
+							"player_name": "Luol Deng",
+							"team_code": "KYW",
+							"usage_events": 15.0,
+							"usage_share_pct": 5.51795173631548
+						},
+						"duncati01": {
+							"player_name": "Tim Duncan",
+							"team_code": "KYW",
+							"usage_events": 34.96,
+							"usage_share_pct": 12.8605061801059
+						},
+						"ehlocr01": {
+							"player_name": "Craig Ehlo",
+							"team_code": "KYW",
+							"usage_events": 6.0,
+							"usage_share_pct": 2.20718069452619
+						},
+						"jonesed02": {
+							"player_name": "Eddie Jones",
+							"team_code": "KYW",
+							"usage_events": 29.88,
+							"usage_share_pct": 10.9917598587404
+						},
+						"lavinza01": {
+							"player_name": "Zach LaVine",
+							"team_code": "KYW",
+							"usage_events": 33.44,
+							"usage_share_pct": 12.3013537374926
+						},
+						"oaklech01": {
+							"player_name": "Charles Oakley",
+							"team_code": "KYW",
+							"usage_events": 27.32,
+							"usage_share_pct": 10.0500294290759
+						},
+						"olajuha01": {
+							"player_name": "Hakeem Olajuwon",
+							"team_code": "KYW",
+							"usage_events": 24.08,
+							"usage_share_pct": 8.85815185403178
+						},
+						"thompam01": {
+							"player_name": "Amen Thompson",
+							"team_code": "KYW",
+							"usage_events": 24.32,
+							"usage_share_pct": 8.94643908181283
+						},
+						"waltobi01": {
+							"player_name": "Bill Walton",
+							"team_code": "KYW",
+							"usage_events": 31.64,
+							"usage_share_pct": 11.6391995291348
+						}
+					},
+					"shot_contest_counts": {
+						"contested": 28,
+						"heavy_contest": 207,
+						"light_contest": 13,
+						"open": 5,
+						"unknown": 0
+					},
+					"shot_creation_counts": {
+						"drive": 197,
+						"drive_and_kick": 1,
+						"putback": 55
+					},
+					"shot_zone_counts": {
+						"corner_three": 0,
+						"left_corner_three": 0,
+						"left_wing_three": 0,
+						"midrange": 0,
+						"right_corner_three": 0,
+						"right_wing_three": 0,
+						"rim": 250,
+						"three": 0,
+						"top_three": 3,
+						"unknown": 0,
+						"wing_three": 0
+					},
+					"usage_formula_team_total": 271.84
+				}
+			},
+			"team_metrics": {
+				"CHF": {
+					"assists": 60,
+					"average_possession_seconds": 7.84535655058043,
+					"average_settled_possession_seconds": 7.87342995169082,
+					"average_time_to_first_action_sample_count": 201,
+					"average_time_to_first_action_seconds": 4.46832504145937,
+					"average_time_to_halfcourt_sample_count": 201,
+					"average_time_to_halfcourt_seconds": 2.50190713101161,
+					"average_transition_possession_seconds": 7.78386243386243,
+					"blocks": 18,
+					"defensive_rebounds": 55,
+					"fg_pct": 55.4112554112554,
+					"fga": 231,
+					"first_action_terminal_pct": 91.5422885572139,
+					"fouls": 29,
+					"ft_pct": 86.8421052631579,
+					"fta": 38,
+					"median_possession_seconds": 7.45,
+					"offensive_rebounds": 53,
+					"points_in_paint_rim_proxy": 250,
+					"points_per_100_possessions": 143.781094527363,
+					"possessions": 201,
+					"secondary_action_pct": 7.46268656716418,
+					"steals": 8,
+					"third_plus_action_pct": 0.995024875621891,
+					"three_point_attempts": 1,
+					"three_point_pct": 0.0,
+					"transition_possessions": 63,
+					"turnovers": 10
+				},
+				"KYW": {
+					"assists": 49,
+					"average_possession_seconds": 7.98175787728027,
+					"average_settled_possession_seconds": 8.11786570743405,
+					"average_time_to_first_action_sample_count": 200,
+					"average_time_to_first_action_seconds": 4.63708333333334,
+					"average_time_to_halfcourt_sample_count": 201,
+					"average_time_to_halfcourt_seconds": 2.58864013266998,
+					"average_transition_possession_seconds": 7.6766129032258,
+					"blocks": 15,
+					"defensive_rebounds": 53,
+					"fg_pct": 51.6260162601626,
+					"fga": 246,
+					"first_action_terminal_pct": 92.5373134328358,
+					"fouls": 36,
+					"ft_pct": 86.1111111111111,
+					"fta": 36,
+					"median_possession_seconds": 7.66666666666667,
+					"offensive_rebounds": 67,
+					"points_in_paint_rim_proxy": 250,
+					"points_per_100_possessions": 142.786069651741,
+					"possessions": 201,
+					"secondary_action_pct": 6.96517412935323,
+					"steals": 9,
+					"third_plus_action_pct": 0.497512437810945,
+					"three_point_attempts": 3,
+					"three_point_pct": 66.6666666666667,
+					"transition_possessions": 62,
+					"turnovers": 10
+				}
+			},
+			"ticks": 191661,
+			"winner": "CHF"
+		}
+	],
+	"runtime_seconds": 128.705814,
+	"status": "PASS"
+}

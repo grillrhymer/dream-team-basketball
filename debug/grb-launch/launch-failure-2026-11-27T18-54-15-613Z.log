@@ -1,0 +1,18 @@
+Failure: Godot exited (code 1) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+
+
+
+=== STDERR ===
+ERROR: Cannot open file 'res://game/realtime/phase8e2_validator.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1442)
+ERROR: Failed loading resource: res://game/realtime/phase8e2_validator.tscn.
+   at: _load (core/io/resource_loader.cpp:317)
+ERROR: Failed loading scene: res://game/realtime/phase8e2_validator.tscn.
+   at: start (main/main.cpp:4767)
+
+

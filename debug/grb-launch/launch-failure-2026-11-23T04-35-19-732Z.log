@@ -1,0 +1,17 @@
+Failure: Godot exited (code null) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":62633,"proto":"grb/1","tier_default":1,"token":"00780ef7d43613cfa2226f9a867966879a3f777739eb23d3"}
+
+
+
+=== STDERR ===
+SCRIPT ERROR: Invalid call. Nonexistent function 'to_dictionary' in base 'RefCounted (GameState)'.
+   at: _run_validation (res://game/presentation/phase7b_validator.gd:79)
+   GDScript backtrace (most recent call first):
+       [0] _run_validation (res://game/presentation/phase7b_validator.gd:79)
+
+

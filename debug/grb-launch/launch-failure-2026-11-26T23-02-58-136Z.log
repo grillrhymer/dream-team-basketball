@@ -1,0 +1,20 @@
+Failure: Godot exited (code 0) before GDRB_READY
+
+=== STDOUT ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce GTX 1060 3GB
+
+GDRB_READY:{"input_mode":"synthetic","port":60247,"proto":"grb/1","tier_default":1,"token":"939558570d53f818937db4d6eb7ac9e83b595761f3e41f5c"}
+PHASE8D PASS deterministic full game, overtime, clocks, pause, speed, inbounds, timeout, CPU coaching, substitutions, events and reconciliation
+PHASE8D BOUNDARIES: Released-shot clock-boundary behavior is covered by Phase 8E2 focused tests.
+PHASE8D_METRICS={"coaching_checkpoints":{"period_break":"CPU balanced; user prop","rng_draws_at_resume":0,"timeout_resume":"CPU perim from opponent three-point attempts; user prop"},"full_game":{"coaching_update_count":4,"event_count":214,"inbound_reasons":{"free-throw":8,"made-basket":6,"quarter-start":3,"timeout":1},"outcome_count":134,"overtimes":0,"period_scores":{"CHF":[2,7,3,4],"KYW":[4,3,2,6]},"random_draw_count":204,"score":{"CHF":16,"KYW":15},"seed":80123,"team_totals":{"CHF":{"assists":3,"blocks":3,"defensive_rebounds":4,"fga":10,"fgm":6,"fta":5,"ftm":4,"minutes":15.0000000000008,"offensive_rebounds":2,"personal_fouls":6,"points":16,"rebounds":6,"steals":0,"three_attempted":0,"three_made":0,"turnovers":2},"KYW":{"assists":2,"blocks":0,"defensive_rebounds":2,"fga":16,"fgm":5,"fta":6,"ftm":5,"minutes":15.0000000000008,"offensive_rebounds":7,"personal_fouls":6,"points":15,"rebounds":9,"steals":2,"three_attempted":0,"three_made":0,"turnovers":0}},"ticks":12816,"winner":"CHF"},"overtime_game":{"overtimes":1,"period_scores":{"CHF":[0,0,0,0,9],"KYW":[0,0,0,0,5]},"score":{"CHF":9,"KYW":5},"ticks":6299,"winner":"CHF"}}
+
+
+
+=== STDERR ===
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+
