@@ -6,6 +6,13 @@ const MIN_COURT_POSITION := Vector2(0.02, 0.02)
 const MAX_COURT_POSITION := Vector2(0.98, 0.98)
 const MAX_ACCELERATION := 0.85
 const MAX_SPEED := 0.23
+const DERIVED_THREE_BASE := {
+	"PG": 78.0,
+	"SG": 78.0,
+	"SF": 74.0,
+	"PF": 66.0,
+	"C": 58.0,
+}
 
 var player_id: String = ""
 var player_name: String = ""
@@ -16,6 +23,7 @@ var season: int = 0
 var nba_team_code: String = ""
 var overall_rating: int = -1
 var attributes: Dictionary = {}
+var attribute_sources: Dictionary = {}
 var position: Vector2 = Vector2(0.5, 0.5)
 var velocity: Vector2 = Vector2.ZERO
 var target_position: Vector2 = Vector2(0.5, 0.5)
@@ -48,8 +56,55 @@ func configure(
 	nba_team_code = String(entry.nba_team_code)
 	overall_rating = p_overall_rating
 	attributes = p_attributes.duplicate(true)
+	attribute_sources.clear()
+	for key in attributes:
+		attribute_sources[String(key)] = {
+			"status": "direct",
+			"method": "repository_attribute",
+			"source_key": source_key,
+		}
+	_resolve_three_point_rating()
 	position = _clamp_to_court(start_position)
 	target_position = position
+
+
+func _resolve_three_point_rating() -> void:
+	var existing = attributes.get("shot-3pt", null)
+	if existing is int or existing is float:
+		attributes["shot-3pt"] = clampi(roundi(float(existing)), 0, 100)
+		return
+	if existing is String and String(existing).is_valid_float():
+		attributes["shot-3pt"] = clampi(roundi(float(existing)), 0, 100)
+		return
+
+	# Real-time play now uses the same deterministic position/overall derivation
+	# already used by SimulationPlayerSelector. This removes the generic 50
+	# fallback without pretending that a derived value is source data.
+	var resolved_slot = slot if DERIVED_THREE_BASE.has(slot) else "SF"
+	var base = float(DERIVED_THREE_BASE[resolved_slot])
+	var derived = clampi(roundi(base + (float(overall_rating) - 76.0) * 0.5), 25, 99)
+	attributes["shot-3pt"] = derived
+	attribute_sources["shot-3pt"] = {
+		"status": "derived",
+		"method": "position_overall_v1",
+		"source_key": source_key,
+		"slot": resolved_slot,
+		"overall": overall_rating,
+		"base": base,
+		"formula": "position_base + (overall - 76) * 0.5",
+		"reason": "repository attribute shot-3pt was absent or non-numeric",
+	}
+
+
+func attribute_source(key: String) -> Dictionary:
+	if attribute_sources.has(key):
+		return (attribute_sources[key] as Dictionary).duplicate(true)
+	return {
+		"status": "fallback",
+		"method": "caller_default",
+		"source_key": source_key,
+		"reason": "attribute is absent from both repository and derived coverage",
+	}
 
 
 func set_intent(
@@ -161,6 +216,7 @@ func snapshot() -> Dictionary:
 		"nba_team_code": nba_team_code,
 		"overall_rating": overall_rating,
 		"attributes": attributes.duplicate(true),
+		"attribute_sources": attribute_sources.duplicate(true),
 		"x": position.x,
 		"y": position.y,
 		"vx": velocity.x,
