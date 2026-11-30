@@ -12,6 +12,7 @@ const GameAuthorityScript = preload("res://game/realtime/real_time_game_authorit
 const CourtSpaceScript = preload("res://game/presentation/court_space.gd")
 const SideCatchAuditScript = preload("res://game/realtime/side_catch_audit.gd")
 const PassRegistryScript = preload("res://game/realtime/real_time_pass_registry.gd")
+const ExecutionReceiptRegistryScript = preload("res://game/realtime/real_time_execution_receipt_registry.gd")
 
 const FIXED_TICK_HZ := 60
 const FIXED_STEP_SECONDS := 1.0 / float(FIXED_TICK_HZ)
@@ -117,6 +118,21 @@ var side_catch_audit = SideCatchAuditScript.new()
 var _pass_selection_observation: Dictionary = {}
 var pass_registry = PassRegistryScript.new()
 var _active_pass: Dictionary = {}
+var execution_receipts = ExecutionReceiptRegistryScript.new()
+var execution_receipts_enabled := true
+var semantic_observation_enabled := true
+var _active_receipt_id := ""
+var _receipt_by_action_id: Dictionary = {}
+var _receipt_by_pass_id: Dictionary = {}
+var _receipt_by_shot_id: Dictionary = {}
+var _receipt_ids_by_possession: Dictionary = {}
+var _semantic_receipt_by_pass_id: Dictionary = {}
+var _semantic_receipt_by_shot_id: Dictionary = {}
+var _semantic_parent_receipt_by_receipt_id: Dictionary = {}
+var _semantic_parent_receipt_by_action_id: Dictionary = {}
+var _semantic_pending_action_parent_by_possession: Dictionary = {}
+var _semantic_rebound_receipt_by_possession: Dictionary = {}
+var _semantic_closed_pass_ids: Dictionary = {}
 
 
 func _ready() -> void:
@@ -158,6 +174,19 @@ func configure(
 	_pass_selection_observation.clear()
 	pass_registry.reset()
 	_active_pass.clear()
+	execution_receipts = ExecutionReceiptRegistryScript.new()
+	_active_receipt_id = ""
+	_receipt_by_action_id.clear()
+	_receipt_by_pass_id.clear()
+	_receipt_by_shot_id.clear()
+	_receipt_ids_by_possession.clear()
+	_semantic_receipt_by_pass_id.clear()
+	_semantic_receipt_by_shot_id.clear()
+	_semantic_parent_receipt_by_receipt_id.clear()
+	_semantic_parent_receipt_by_action_id.clear()
+	_semantic_pending_action_parent_by_possession.clear()
+	_semantic_rebound_receipt_by_possession.clear()
+	_semantic_closed_pass_ids.clear()
 	side_catch_audit.reset()
 	tick_index = 0
 	phase_tick_count = 0
@@ -817,6 +846,55 @@ func _start_team_action(kind: String) -> void:
 		telemetry_primary_action = kind
 	telemetry_creation_source = ""
 	_record_event("ACTION_SELECTED", possession_team_code, handler.player_id, kind)
+	var pending_parent_id := String(
+		_semantic_pending_action_parent_by_possession.get(possession_id, "")
+	)
+	if semantic_observation_enabled and not pending_parent_id.is_empty():
+		var parent_receipt := execution_receipts.get_receipt(pending_parent_id)
+		var parent_possession_id := String(
+			parent_receipt.get("identity", {}).get("possession_id", {}).get("value", "")
+		)
+		if parent_possession_id == possession_id:
+			var parent_action_id := String(
+				parent_receipt.get("identity", {}).get("action_id", {}).get("value", "")
+			)
+			var parent_action_number := int(
+				parent_receipt.get("identity", {}).get("action_number", {}).get("value", -1)
+			)
+			var is_distinct_action: bool = team_action.action_id != parent_action_id \
+				and telemetry_action_number > parent_action_number
+			var selected_event: Dictionary = event_history.back().duplicate(true)
+			selected_event["action_id"] = team_action.action_id
+			if is_distinct_action:
+				_semantic_parent_receipt_by_action_id[team_action.action_id] = {
+					"receipt_id": pending_parent_id,
+					"source_event_id": _event_sequence,
+					"action_id": team_action.action_id,
+					"action_number": telemetry_action_number,
+				}
+				_record_semantic_event(pending_parent_id, selected_event, "SECONDARY_ACTION_STARTED", {
+					"semantic_status": "MATCHED",
+					"semantic_endpoint": "SECONDARY_ACTION_STARTED",
+					"semantic_class_observed": "RESET",
+					"semantic_match": true,
+					"execution_matched": true,
+					"continuation_observed": true,
+					"possession_survived": true,
+					"branch": {
+						"parent_receipt_id": pending_parent_id,
+						"child_action_id": team_action.action_id,
+						"branch_tick": tick_index,
+						"branch_reason": "Distinct next action selected in the same possession.",
+						"action_number": telemetry_action_number,
+						"possession_id": possession_id,
+					},
+				})
+			else:
+				_record_semantic_event(pending_parent_id, selected_event, "ACTION_BOUNDARY_UNPROVEN", {
+					"semantic_status": "UNPROVEN",
+					"semantic_failure_reason": "SECONDARY_ACTION_IDENTITY_DID_NOT_ADVANCE",
+				})
+		_semantic_pending_action_parent_by_possession.erase(possession_id)
 	if kind in ["PASS", "POST"]:
 		_pending_pass_purpose = "POST_ENTRY" if kind == "POST" else "SCENARIO_PASS"
 
@@ -1114,6 +1192,27 @@ func _resolve_ball_handler_decision(offense, defense, action) -> void:
 			)
 			_complete_outcome_scenario()
 			return
+	var decision_metadata := {
+		"decision_id": "decision:%d:%s:%s:%d:%d" % [
+			real_time_seed, possession_id, action.action_id,
+			action.phase_generation, tick_index,
+		],
+		"decision_id_source": "stable tuple string from game_seed, possession_id, action_id, phase_generation, and tick",
+		"decision_id_source_fields": [
+			"game_seed", "possession_id", "action_id", "action_phase_generation", "decision_tick",
+		],
+		"game_seed": real_time_seed,
+		"possession_id": possession_id,
+		"decision_tick": tick_index,
+		"action_number": telemetry_action_number,
+		"action_id": action.action_id,
+		"action_phase_generation": action.phase_generation,
+		"handler_id": handler.player_id,
+		"handler_team_id": handler.team_code,
+		"primary_action": telemetry_primary_action,
+		"creation_source": telemetry_creation_source,
+		"action_phase": action.phase,
+	}
 	var decision = offense.decision_model.evaluate_handler(
 		handler,
 		team_agents[possession_team_code],
@@ -1122,8 +1221,73 @@ func _resolve_ball_handler_decision(offense, defense, action) -> void:
 		offense.coaching,
 		action.kind,
 		CourtSpaceScript.shot_value(handler.position, offense.attacks_left),
-		game_authority.game.shot_clock_seconds if game_authority != null else 24.0
+		game_authority.game.shot_clock_seconds if game_authority != null else 24.0,
+		decision_metadata
 	)
+	_active_receipt_id = ""
+	if execution_receipts_enabled:
+		var previous_receipt_id := String(_receipt_by_action_id.get(action.action_id, ""))
+		var action_parent_link: Dictionary = _semantic_parent_receipt_by_action_id.get(
+			action.action_id, {}
+		)
+		if not previous_receipt_id.is_empty():
+			var previous_receipt := execution_receipts.get_receipt(previous_receipt_id)
+			if String(previous_receipt.get("lifecycle_state", "")) not in ExecutionReceiptRegistryScript.TERMINAL_STATES:
+				var superseded_event_id := _event_sequence + 1
+				execution_receipts.observe(previous_receipt_id, {
+					"receipt_id": previous_receipt_id,
+					"decision_id": previous_receipt.get("decision_reference", {}).get("decision_id", ""),
+					"event_type": "DECISION_SUPERSEDED_BY_SUCCESSOR",
+					"next_state": "SUPERSEDED",
+					"source_system": "RealTimeCourtWorld",
+					"source_event_id": superseded_event_id,
+					"related_action_id": action.action_id,
+					"superseding_action_id": action.action_id,
+					"tick": tick_index,
+					"reason": "A later authoritative decision replaced the prior decision on the same live action.",
+					"provenance": "AUTHORITATIVE",
+					"evidence": {"action_id": action.action_id},
+				})
+		var read_contract: Dictionary = decision.get("read_react_contract", {})
+		_active_receipt_id = execution_receipts.create_root(
+			read_contract, String(decision.get("selected", "")), decision_metadata
+		)
+		_receipt_by_action_id[action.action_id] = _active_receipt_id
+		if not _receipt_ids_by_possession.has(possession_id):
+			_receipt_ids_by_possession[possession_id] = []
+		_receipt_ids_by_possession[possession_id].append(_active_receipt_id)
+		if not previous_receipt_id.is_empty() and not _active_receipt_id.is_empty():
+			execution_receipts.set_relationship(
+				previous_receipt_id, "successor", _active_receipt_id, {
+					"source_system": "RealTimeCourtWorld",
+					"source_event_id": _event_sequence + 1,
+					"linkage": "same live action_id and the immediately emitted successor DECISION event",
+				}
+			)
+		var parent_receipt_id := previous_receipt_id
+		var parent_source_event_id = _event_sequence + 1
+		var parent_linkage := "same live action_id and the immediately emitted successor DECISION event"
+		if parent_receipt_id.is_empty() and not action_parent_link.is_empty():
+			parent_receipt_id = String(action_parent_link.get("receipt_id", ""))
+			parent_source_event_id = action_parent_link.get("source_event_id")
+			parent_linkage = "distinct ACTION_SELECTED event in the same live possession"
+		if not parent_receipt_id.is_empty() and not _active_receipt_id.is_empty():
+			var parent_receipt := execution_receipts.get_receipt(parent_receipt_id)
+			var parent_possession_id := String(
+				parent_receipt.get("identity", {}).get("possession_id", {}).get("value", "")
+			)
+			if not parent_receipt.is_empty() and parent_possession_id == possession_id:
+				var relationship_evidence := {
+					"source_system": "RealTimeCourtWorld",
+					"source_event_id": parent_source_event_id,
+					"linkage": parent_linkage,
+				}
+				execution_receipts.set_relationship(
+					_active_receipt_id, "parent", parent_receipt_id, relationship_evidence
+				)
+				_semantic_parent_receipt_by_receipt_id[_active_receipt_id] = parent_receipt_id
+		if not action_parent_link.is_empty():
+			_semantic_parent_receipt_by_action_id.erase(action.action_id)
 	action.decision = String(decision.selected)
 	action.decision_reason = String(decision.reason)
 	action.decision_utilities = decision.scores.duplicate(true)
@@ -1200,6 +1364,25 @@ func _resolve_ball_handler_decision(offense, defense, action) -> void:
 		action.set_phase("DRIVE_TO_RIM")
 		action.record_intent("Attack the rim after the drive decision")
 		offense.update_action_record()
+		if not _active_receipt_id.is_empty():
+			_observe_receipt_state(_active_receipt_id, "ACCEPTED", "DRIVE_ACTION_ACCEPTED", {
+				"execution_action_type": "DRIVE",
+				"source_event_id": _event_sequence,
+				"related_action_id": action.action_id,
+				"initiator_id": handler.player_id,
+				"team_id": handler.team_code,
+				"ball_owner_id": ball.owner_id,
+				"start_position": [handler.position.x, handler.position.y],
+				"target_position": [handler.target_position.x, handler.target_position.y],
+			})
+			_observe_receipt_state(_active_receipt_id, "ACTIVE", "DRIVE_ACTION_ACTIVE", {
+				"execution_action_type": "DRIVE",
+				"source_event_id": _event_sequence,
+				"related_action_id": action.action_id,
+				"initiator_id": handler.player_id,
+				"team_id": handler.team_code,
+				"ball_owner_id": ball.owner_id,
+			})
 		return
 	if action.decision in ["KICK_OUT", "PASS_ROLLER"] and action.kind != "ISOLATION":
 		var preferred_role = "SPACER" if action.decision == "KICK_OUT" else "ROLL"
@@ -1307,10 +1490,31 @@ func _enter_decision_point(offense, action, decision: String) -> void:
 
 
 func _finish_current_action(offense) -> void:
+	var finished_action = offense.active_team_action if offense != null else null
 	var finished_kind = offense.active_team_action.kind if offense.active_team_action != null else ""
+	var finished_action_id = finished_action.action_id if finished_action != null else ""
+	var finished_receipt_id := String(_receipt_by_action_id.get(finished_action_id, ""))
+	var finished_receipt := execution_receipts.get_receipt(finished_receipt_id)
+	var finished_read_class := String(
+		finished_receipt.get("decision_reference", {}).get("selected_read_class", "")
+	)
 	offense.finish_team_action()
 	_last_pass_assister_id = ""
 	_record_event("ACTION_COMPLETED", possession_team_code, ball.owner_id, finished_kind)
+	if not finished_receipt_id.is_empty():
+		if finished_read_class in ["ATTACK", "RESET"]:
+			var completed_event: Dictionary = event_history.back().duplicate(true) if not event_history.is_empty() else {}
+			completed_event["related_action_id"] = finished_action_id
+			_observe_receipt_state(finished_receipt_id, "COMPLETED", "ACTION_COMPLETED", {
+				"source_event_id": completed_event.get("sequence"),
+				"related_action_id": finished_action_id,
+				"resulting_ball_owner": ball.owner_id,
+				"resulting_possession_team": possession_team_code,
+				"terminal_position": [ball.position.x, ball.position.y],
+				"evidence": {"kind": "ACTION_COMPLETED", "detail": finished_kind},
+			})
+		if semantic_observation_enabled and finished_read_class == "RESET":
+			_semantic_pending_action_parent_by_possession[possession_id] = finished_receipt_id
 	if selected_scenario != "CONTINUOUS":
 		scenario_completed = true
 		world_phase = "DECISION_POINT"
@@ -2903,9 +3107,16 @@ func _begin_telemetry_possession(team_code: String, transition: bool) -> void:
 func _end_telemetry_possession(reason: String) -> void:
 	if possession_id.is_empty():
 		return
+	var ending_possession_id := possession_id
 	if not _active_pass.is_empty():
 		_cancel_active_pass("CANCELED")
 	_record_event("POSSESSION_ENDED", possession_team_code, "", reason)
+	if execution_receipts_enabled:
+		for receipt_id in _receipt_ids_by_possession.get(ending_possession_id, []):
+			_close_semantic_observation(
+				String(receipt_id),
+				"Possession ended before authoritative terminal evidence was observed."
+			)
 	possession_id = ""
 	telemetry_action_number = 0
 	telemetry_primary_action = ""
@@ -2944,6 +3155,1177 @@ func _record_event(kind: String, team_code: String, actor_id: String, detail: St
 		var audit_error = side_catch_audit.observe(event)
 		if not audit_error.is_empty():
 			_fail_invariant("Side-catch audit: " + audit_error)
+	_observe_execution_receipt_event(event)
+	_observe_semantic_receipt_event(event)
+
+
+func _observe_execution_receipt_event(event: Dictionary, explicit_receipt_id: String = "") -> void:
+	if not execution_receipts_enabled:
+		return
+	var kind := String(event.get("kind", ""))
+	var event_context: Dictionary = event.get("context", {}).duplicate(true) \
+		if event.get("context", {}) is Dictionary else {}
+	var receipt_id := explicit_receipt_id
+	if receipt_id.is_empty():
+		match kind:
+			"DECISION":
+				receipt_id = _active_receipt_id
+			"PASS_RELEASED":
+				var action_id := _active_receipt_action_id()
+				receipt_id = String(_receipt_by_action_id.get(action_id, ""))
+			"PASS_CAUGHT", "PASS_TERMINATED":
+				receipt_id = String(_receipt_by_pass_id.get(String(event_context.get("pass_id", "")), ""))
+			"SHOT_RELEASED":
+				var shot_action_id := _active_receipt_action_id()
+				receipt_id = String(_receipt_by_action_id.get(shot_action_id, ""))
+			"SHOT_MADE", "SHOT_MISSED":
+				receipt_id = String(_receipt_by_shot_id.get(String(event_context.get("shot_id", "")), ""))
+			"RESET":
+				var reset_action_id := _active_receipt_action_id()
+				receipt_id = String(_receipt_by_action_id.get(reset_action_id, ""))
+	if receipt_id.is_empty():
+		return
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	if receipt.is_empty():
+		return
+	var selected_read := String(receipt.get("decision_reference", {}).get("selected_read", ""))
+	var selected_class := String(receipt.get("decision_reference", {}).get("selected_read_class", ""))
+	var linked_action_id := _active_receipt_action_id()
+	var base := {
+		"receipt_id": receipt_id,
+		"decision_id": String(receipt.get("decision_reference", {}).get("decision_id", "")),
+		"source_system": "RealTimeCourtWorld",
+		"source_event_id": event.get("sequence"),
+		"related_action_id": linked_action_id,
+		"tick": event.get("tick"),
+		"ordering_marker": event.get("sequence"),
+		"provenance": "OBSERVED" if kind == "DECISION" else "AUTHORITATIVE",
+		"evidence": {
+			"game_event_kind": kind,
+			"team_code": event.get("team_code"),
+			"actor_id": event.get("actor_id"),
+			"detail": event.get("detail"),
+			"context": event_context,
+		},
+	}
+	match kind:
+		"DECISION":
+			base["event_type"] = "DECISION_DISPATCH_OBSERVED"
+			base["next_state"] = "DISPATCH_OBSERVED"
+			base["reason"] = "The existing CourtWorld decision event was emitted."
+			execution_receipts.observe(receipt_id, base)
+		"PASS_RELEASED":
+			if not bool(receipt.decision_reference.get("mapping_consistent", false)) \
+			or selected_class != "TRANSFER":
+				return
+			var pass_id := String(event_context.get("pass_id", ""))
+			if pass_id.is_empty():
+				return
+			_receipt_by_pass_id[pass_id] = receipt_id
+			base["pass_id"] = pass_id
+			base["target_id"] = event_context.get("intended_receiver_id", event.get("actor_id"))
+			base["initiator_id"] = event_context.get("source_id")
+			base["ball_owner_id"] = event_context.get("source_id")
+			base["start_position"] = event_context.get("pass_start")
+			base["target_position"] = event_context.get("receiver_release_position")
+			base["team_id"] = event.get("team_code")
+			base["execution_action_type"] = "PASS"
+			base["event_type"] = "PASS_ACCEPTED"
+			base["next_state"] = "ACCEPTED"
+			base["reason"] = "Authoritative live pass release was observed."
+			if not execution_receipts.observe(receipt_id, base).is_empty():
+				return
+			base["event_type"] = "PASS_FLIGHT_ACTIVE"
+			base["next_state"] = "ACTIVE"
+			execution_receipts.observe(receipt_id, base)
+		"PASS_CAUGHT":
+			if selected_class != "TRANSFER":
+				return
+			var caught_pass_id := String(event_context.get("pass_id", ""))
+			if caught_pass_id.is_empty() or String(receipt.execution_reference.get("pass_id", {}).get("value", "")) != caught_pass_id:
+				return
+			base["event_type"] = "PASS_CAUGHT"
+			base["next_state"] = "COMPLETED"
+			base["pass_id"] = caught_pass_id
+			base["pass_outcome"] = "CAUGHT"
+			base["resulting_ball_owner"] = event.get("actor_id")
+			base["resulting_possession_team"] = event.get("team_code")
+			base["terminal_position"] = event_context.get("position")
+			base["reason"] = "Authoritative intended pass catch was observed."
+			execution_receipts.observe(receipt_id, base)
+		"PASS_TERMINATED":
+			if selected_class != "TRANSFER":
+				return
+			var ended_pass_id := String(event_context.get("pass_id", ""))
+			if ended_pass_id.is_empty() or String(receipt.execution_reference.get("pass_id", {}).get("value", "")) != ended_pass_id:
+				return
+			var pass_outcome := String(event.get("detail", ""))
+			base["event_type"] = "PASS_" + pass_outcome
+			base["next_state"] = "CANCELED" if pass_outcome == "CANCELED" else "FAILED"
+			base["pass_id"] = ended_pass_id
+			base["pass_outcome"] = pass_outcome
+			base["reason"] = pass_outcome
+			execution_receipts.observe(receipt_id, base)
+		"SHOT_RELEASED":
+			if not bool(receipt.decision_reference.get("mapping_consistent", false)) \
+			or selected_class != "TERMINAL_ATTEMPT":
+				return
+			var shot_id := String(event_context.get("shot_id", ""))
+			if shot_id.is_empty():
+				return
+			base["shot_id"] = shot_id
+			base["initiator_id"] = event.get("actor_id")
+			base["team_id"] = event.get("team_code")
+			base["start_position"] = [ball.shot_start.x, ball.shot_start.y]
+			base["target_position"] = [ball.shot_target.x, ball.shot_target.y]
+			base["ball_owner_id"] = event.get("actor_id")
+			base["execution_action_type"] = "SHOT"
+			base["reason"] = "Authoritative shot release was observed."
+			var receipt_state := String(receipt.get("lifecycle_state", ""))
+			if receipt_state in ["ACCEPTED", "ACTIVE"]:
+				base["event_type"] = "SHOT_RELEASED"
+				var detail_error := execution_receipts.record_execution_detail(receipt_id, base)
+				if not detail_error.is_empty():
+					push_error("Shot release detail was rejected: " + detail_error)
+					return
+			elif receipt_state in ["MAPPED", "DISPATCH_OBSERVED"]:
+				base["event_type"] = "SHOT_ACCEPTED"
+				base["next_state"] = "ACCEPTED"
+				var shot_accept_error := execution_receipts.observe(receipt_id, base)
+				if not shot_accept_error.is_empty():
+					push_error("Shot release receipt was rejected: " + shot_accept_error)
+					return
+				base["event_type"] = "SHOT_FLIGHT_ACTIVE"
+				base["next_state"] = "ACTIVE"
+				var shot_active_error := execution_receipts.observe(receipt_id, base)
+				if not shot_active_error.is_empty():
+					push_error("Shot-flight receipt was rejected: " + shot_active_error)
+					return
+			else:
+				push_error("Shot release arrived outside an active receipt lifecycle: " + receipt_state)
+				return
+			_receipt_by_shot_id[shot_id] = receipt_id
+		"SHOT_MADE", "SHOT_MISSED":
+			if selected_class != "TERMINAL_ATTEMPT":
+				return
+			var terminal_shot_id := String(event_context.get("shot_id", ""))
+			var recorded_shot_id: Variant = receipt.execution_reference.get("shot_id", {}).get("value")
+			if terminal_shot_id.is_empty() or recorded_shot_id == null:
+				push_error(
+					"Shot terminal event is missing its stable shot identity: receipt=%s value=%s"
+					% [receipt_id, str(recorded_shot_id)]
+				)
+				return
+			if str(recorded_shot_id) != terminal_shot_id:
+				push_error(
+					"Shot terminal event identity mismatch: receipt=%s event=%s"
+					% [str(recorded_shot_id), terminal_shot_id]
+				)
+				return
+			base["event_type"] = kind
+			base["next_state"] = "COMPLETED"
+			base["shot_id"] = terminal_shot_id
+			base["shot_outcome"] = "MADE" if kind == "SHOT_MADE" else "MISSED"
+			base["resulting_possession_team"] = event.get("team_code")
+			base["terminal_position"] = [ball.position.x, ball.position.y]
+			var shot_outcome: Dictionary = event_context.get("outcome", {}) \
+				if event_context.get("outcome", {}) is Dictionary else {}
+			for outcome_key in ["score_delta", "turnover_attribution"]:
+				if shot_outcome.has(outcome_key):
+					base[outcome_key] = shot_outcome[outcome_key]
+			base["evidence"] = event_context
+			var terminal_error := execution_receipts.observe(receipt_id, base)
+			if not terminal_error.is_empty():
+				push_error("Shot terminal receipt was rejected: " + terminal_error)
+				return
+			_receipt_by_shot_id.erase(terminal_shot_id)
+			var terminal_action_id := String(receipt.get("identity", {}).get("action_id", {}).get("value", ""))
+			if String(_receipt_by_action_id.get(terminal_action_id, "")) == receipt_id:
+				_receipt_by_action_id.erase(terminal_action_id)
+		"RESET":
+			if not bool(receipt.decision_reference.get("mapping_consistent", false)) \
+			or selected_class != "RESET":
+				return
+			base["event_type"] = "RESET_ACCEPTED"
+			base["next_state"] = "ACCEPTED"
+			base["execution_action_type"] = selected_read
+			base["initiator_id"] = event.get("actor_id")
+			base["team_id"] = event.get("team_code")
+			base["ball_owner_id"] = ball.owner_id
+			base["start_position"] = [ball.position.x, ball.position.y]
+			base["reason"] = "Authoritative reset event was observed."
+			if not execution_receipts.observe(receipt_id, base).is_empty():
+				return
+			base["event_type"] = "RESET_ACTIVE"
+			base["next_state"] = "ACTIVE"
+			execution_receipts.observe(receipt_id, base)
+
+
+func _observe_receipt_state(receipt_id: String, next_state: String, event_type: String, evidence: Dictionary) -> void:
+	if not execution_receipts_enabled or receipt_id.is_empty():
+		return
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	if receipt.is_empty() or not bool(receipt.decision_reference.get("mapping_consistent", false)):
+		return
+	var observation := evidence.duplicate(true)
+	observation.merge({
+		"receipt_id": receipt_id,
+		"decision_id": String(receipt.decision_reference.get("decision_id", "")),
+		"event_type": event_type,
+		"next_state": next_state,
+		"source_system": "RealTimeCourtWorld",
+		"source_event_id": observation.get("source_event_id"),
+		"related_action_id": observation.get("related_action_id"),
+		"tick": tick_index,
+		"ordering_marker": _event_sequence,
+		"reason": observation.get("reason", event_type),
+		"provenance": "AUTHORITATIVE",
+	}, true)
+	var receipt_error := execution_receipts.observe(receipt_id, observation)
+	if not receipt_error.is_empty():
+		push_error("Execution receipt state was rejected: " + receipt_error)
+	if not semantic_observation_enabled:
+		return
+	receipt = execution_receipts.get_receipt(receipt_id)
+	var semantic_event := {
+		"sequence": observation.get("source_event_id", _event_sequence),
+		"tick": tick_index,
+		"kind": event_type,
+		"team_code": String(evidence.get("team_id", possession_team_code)),
+		"actor_id": String(evidence.get("initiator_id", "")),
+		"detail": String(evidence.get("reason", event_type)),
+		"possession_id": possession_id,
+		"action_id": String(observation.get(
+			"related_action_id",
+			receipt.get("identity", {}).get("action_id", {}).get("value", "")
+		)),
+		"action_number": telemetry_action_number,
+		"context": evidence.duplicate(true),
+	}
+	var semantic_fields: Dictionary = {}
+	if event_type == "DRIVE_ACTION_ACTIVE":
+		semantic_fields = {
+			"semantic_endpoint": "DRIVE_STARTED",
+			"semantic_class_observed": "ATTACK",
+			"semantic_match": null,
+			"execution_matched": true,
+			"continuation_observed": false,
+		}
+	elif event_type == "ACTION_COMPLETED" \
+	and String(receipt.get("decision_reference", {}).get("selected_read_class", "")) == "RESET":
+		semantic_fields = {
+			"semantic_endpoint": "POSSESSION_RESET",
+			"semantic_class_observed": "RESET",
+			"semantic_status": (
+				"MATCHED"
+				if String(receipt.get("decision_reference", {}).get("selected_read", "")) == "RESET"
+				else "UNPROVEN"
+			),
+			"semantic_match": (
+				true
+				if String(receipt.get("decision_reference", {}).get("selected_read", "")) == "RESET"
+				else null
+			),
+			"execution_matched": (
+				true
+				if String(receipt.get("decision_reference", {}).get("selected_read", "")) == "RESET"
+				else false
+			),
+			"possession_survived": true,
+		}
+	_record_semantic_event(receipt_id, semantic_event, event_type, semantic_fields)
+
+
+func _observe_semantic_receipt_event(event: Dictionary) -> void:
+	if not semantic_observation_enabled or not execution_receipts_enabled:
+		return
+	var kind := String(event.get("kind", ""))
+	var event_context: Dictionary = event.get("context", {}).duplicate(true) \
+		if event.get("context", {}) is Dictionary else {}
+	var event_possession_id := String(event.get("possession_id", ""))
+	if kind == "POSSESSION_ENDED":
+		for receipt_id_value in _receipt_ids_by_possession.get(event_possession_id, []):
+			var ended_receipt_id := String(receipt_id_value)
+			var ended_receipt := execution_receipts.get_receipt(ended_receipt_id)
+			var semantic_result: Dictionary = ended_receipt.get("semantic_result", {})
+			var ended_fields := {
+				"possession_ended": true,
+				"possession_survived": false,
+			}
+			if String(semantic_result.get("semantic_endpoint", "")) in ["", "DRIVE_STARTED"]:
+				ended_fields["semantic_endpoint"] = "POSSESSION_ENDED"
+			_record_semantic_event(ended_receipt_id, event, "POSSESSION_ENDED", ended_fields, {}, true)
+		return
+	if kind == "OFFENSIVE_REBOUND":
+		var possession_receipts: Array = _receipt_ids_by_possession.get(event_possession_id, [])
+		if not possession_receipts.is_empty():
+			_semantic_rebound_receipt_by_possession[event_possession_id] = String(
+				possession_receipts.back()
+			)
+		return
+	var receipt_id := ""
+	var action_id := _active_receipt_action_id()
+	match kind:
+		"DECISION":
+			receipt_id = _active_receipt_id
+		"PASS_RELEASED":
+			receipt_id = String(_receipt_by_action_id.get(action_id, ""))
+		"PASS_CAUGHT", "PASS_TERMINATED", "PASS_TURNOVER", "STEAL":
+			var semantic_pass_id := String(event_context.get("pass_id", ""))
+			if _semantic_closed_pass_ids.has(semantic_pass_id):
+				push_error("Semantic pass event arrived after closure: " + semantic_pass_id)
+				return
+			receipt_id = String(_semantic_receipt_by_pass_id.get(semantic_pass_id, ""))
+			if receipt_id.is_empty() and not action_id.is_empty():
+				receipt_id = String(_receipt_by_action_id.get(action_id, ""))
+		"SHOT_RELEASED":
+			receipt_id = String(_receipt_by_action_id.get(action_id, ""))
+			if receipt_id.is_empty() \
+			and String(event_context.get("proposal_creation_source", "")) == "PUTBACK":
+				receipt_id = String(
+					_semantic_rebound_receipt_by_possession.get(event_possession_id, "")
+				)
+		"SHOT_MADE", "SHOT_MISSED":
+			receipt_id = String(
+				_semantic_receipt_by_shot_id.get(String(event_context.get("shot_id", "")), "")
+			)
+		"RESET", "FOUL", "TURNOVER":
+			receipt_id = String(_receipt_by_action_id.get(action_id, ""))
+		_:
+			return
+	if receipt_id.is_empty():
+		return
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	if receipt.is_empty():
+		return
+	match kind:
+		"DECISION":
+			_record_semantic_event(receipt_id, event, "READ_SELECTED", {}, {
+				"selected_read": receipt.get("decision_reference", {}).get("selected_read", ""),
+				"selected_read_class": receipt.get("decision_reference", {}).get("selected_read_class", ""),
+				"selected_legacy_decision": event.get("detail", ""),
+				"creation_source": event.get("creation_source", ""),
+				"decision_context": event_context,
+			})
+			var parent_receipt_id := String(
+				_semantic_parent_receipt_by_receipt_id.get(receipt_id, "")
+			)
+			if not parent_receipt_id.is_empty():
+				_observe_semantic_parent_branch(parent_receipt_id, receipt_id, event)
+		"PASS_RELEASED":
+			_observe_semantic_pass_release(receipt_id, event)
+		"PASS_CAUGHT":
+			_observe_semantic_pass_catch(receipt_id, event)
+		"PASS_TERMINATED", "PASS_TURNOVER", "STEAL":
+			_observe_semantic_pass_failure(receipt_id, event)
+		"SHOT_RELEASED":
+			_observe_semantic_shot_release(receipt_id, event)
+		"SHOT_MADE", "SHOT_MISSED":
+			_observe_semantic_shot_resolution(receipt_id, event)
+		"RESET":
+			var read_class := String(receipt.decision_reference.get("selected_read_class", ""))
+			var selected_read := String(receipt.decision_reference.get("selected_read", ""))
+			var fields := {
+				"semantic_endpoint": "POSSESSION_RESET" if read_class == "RESET" else "RESET_CREATED",
+				"semantic_class_observed": "RESET",
+				"possession_survived": true,
+			}
+			if read_class == "ATTACK":
+				fields["semantic_status"] = "MATCHED"
+				fields["semantic_match"] = true
+				fields["execution_matched"] = true
+			elif read_class == "TERMINAL_ATTEMPT":
+				fields["semantic_status"] = "MISMATCHED"
+				fields["semantic_match"] = false
+				fields["execution_matched"] = false
+				fields["semantic_failure_reason"] = "RESET_OCCURRED_BEFORE_TERMINAL_ATTEMPT"
+			elif read_class == "RESET" and selected_read == "RESET":
+				fields["semantic_status"] = "MATCHED"
+				fields["semantic_match"] = true
+				fields["execution_matched"] = true
+				fields["continuation_observed"] = false
+			elif read_class == "RESET":
+				fields["semantic_status"] = "UNPROVEN"
+				fields["semantic_match"] = null
+				fields["execution_matched"] = false
+				fields["semantic_failure_reason"] = "SECONDARY_ACTION_NOT_STARTED"
+			_record_semantic_event(receipt_id, event, "RESET_OBSERVED", fields)
+		"FOUL":
+			if String(receipt.decision_reference.get("selected_read_class", "")) == "ATTACK" \
+			and String(receipt.get("semantic_result", {}).get("semantic_endpoint", "")) == "DRIVE_STARTED":
+				_record_semantic_event(receipt_id, event, "FOUL_CREATED", {
+					"semantic_status": "MATCHED",
+					"semantic_endpoint": "FOUL_CREATED",
+					"semantic_class_observed": "ATTACK",
+					"semantic_match": true,
+					"execution_matched": true,
+				})
+		"TURNOVER":
+			_observe_semantic_turnover(receipt_id, event)
+
+
+func _observe_semantic_pass_release(receipt_id: String, event: Dictionary) -> void:
+	var context: Dictionary = event.get("context", {})
+	var pass_id := String(context.get("pass_id", ""))
+	if pass_id.is_empty() or String(context.get("pass_type", "")) != "LIVE_PASS":
+		return
+	if _semantic_closed_pass_ids.has(pass_id):
+		push_error("Semantic pass ID was reused after closure: " + pass_id)
+		return
+	_semantic_receipt_by_pass_id[pass_id] = receipt_id
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	var read := String(receipt.get("decision_reference", {}).get("selected_read", ""))
+	var read_class := String(receipt.get("decision_reference", {}).get("selected_read_class", ""))
+	var intended_receiver := String(context.get("intended_receiver_id", ""))
+	var failure_reason := ""
+	if read == "HIT_ROLLER":
+		var offense = team_controllers.get(possession_team_code)
+		var action = offense.active_team_action if offense != null else null
+		var expected_roller := String(action.roller_id) if action != null else ""
+		if expected_roller.is_empty():
+			expected_roller = String(
+				receipt.get("decision_reference", {}).get("mapped_target", {}).get("value", "")
+			)
+		if not expected_roller.is_empty() and intended_receiver != expected_roller:
+			failure_reason = "RECEIVER_MISMATCH"
+	elif read == "KICK_OUT":
+		var role := String(context.get("receiver_role", ""))
+		var zone := String(context.get("receiver_zone_at_release", "")).to_lower()
+		if role != "SPACER" and not zone.contains("wing") and not zone.contains("corner"):
+			failure_reason = "KICK_OUT_TARGET_NOT_PERIMETER"
+	var fields := {
+		"semantic_endpoint": "PASS_RELEASED" if read_class == "TRANSFER" else "TRANSFER_CREATED",
+		"semantic_class_observed": "TRANSFER",
+		"creation_source": String(context.get("release_creation_source", "")),
+		"branch": {
+			"parent_decision_id": receipt.get("decision_reference", {}).get("decision_id", ""),
+			"parent_receipt_id": receipt_id,
+			"branch_tick": event.get("tick"),
+			"branch_reason": "Authoritative live pass release.",
+			"creation_source": context.get("release_creation_source", ""),
+			"action_number": context.get("action_number"),
+			"possession_id": context.get("possession_id", event.get("possession_id", "")),
+			"pass_id": pass_id,
+			"intended_receiver_id": intended_receiver,
+		},
+	}
+	if read_class == "TERMINAL_ATTEMPT":
+		fields["semantic_status"] = "MISMATCHED"
+		fields["semantic_match"] = false
+		fields["execution_matched"] = false
+		fields["semantic_failure_reason"] = "PASS_RELEASED_INSTEAD_OF_TERMINAL_ATTEMPT"
+	elif not failure_reason.is_empty():
+		fields["semantic_status"] = "MISMATCHED"
+		fields["semantic_match"] = false
+		fields["execution_matched"] = false
+		fields["semantic_failure_reason"] = failure_reason
+		fields["transfer_failure_state"] = failure_reason
+	_record_semantic_event(receipt_id, event, "PASS_RELEASED", fields, {
+		"pass_id": pass_id,
+		"target_id": intended_receiver,
+		"actor_id": context.get("source_id", ""),
+	})
+	if not failure_reason.is_empty():
+		return
+	var parent_receipt_id := String(
+		_semantic_parent_receipt_by_receipt_id.get(receipt_id, "")
+	)
+	if not parent_receipt_id.is_empty():
+		_record_semantic_parent_transfer_branch(parent_receipt_id, receipt_id, event)
+
+
+func _observe_semantic_pass_catch(receipt_id: String, event: Dictionary) -> void:
+	var context: Dictionary = event.get("context", {})
+	var pass_id := String(context.get("pass_id", ""))
+	if pass_id.is_empty() or String(context.get("pass_type", "")) != "LIVE_PASS":
+		return
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	var identity: Dictionary = receipt.get("identity", {})
+	var expected_possession := String(identity.get("possession_id", {}).get("value", ""))
+	var intended_receiver := String(context.get("intended_receiver_id", ""))
+	var actual_receiver := String(event.get("actor_id", ""))
+	var read := String(receipt.get("decision_reference", {}).get("selected_read", ""))
+	var read_class := String(receipt.get("decision_reference", {}).get("selected_read_class", ""))
+	var failure_reason := ""
+	if String(event.get("possession_id", "")) != expected_possession:
+		failure_reason = "POSSESSION_CHANGED_BEFORE_CATCH"
+	elif actual_receiver != intended_receiver:
+		failure_reason = "RECEIVER_MISMATCH"
+	else:
+		var recorded_pass_value = receipt.get("execution_reference", {}).get(
+			"pass_id", {}
+		).get("value")
+		if recorded_pass_value != null and String(recorded_pass_value) != pass_id:
+			failure_reason = "PASS_ID_MISMATCH"
+	if failure_reason.is_empty() and read == "HIT_ROLLER":
+		var offense = team_controllers.get(possession_team_code)
+		var action = offense.active_team_action if offense != null else null
+		if action != null and action.roller_id != actual_receiver:
+			failure_reason = "RECEIVER_MISMATCH"
+	elif failure_reason.is_empty() and read == "KICK_OUT":
+		var role := String(context.get("receiver_role", ""))
+		var zone := String(context.get("catch_zone", "")).to_lower()
+		if role != "SPACER" and not zone.contains("wing") and not zone.contains("corner"):
+			failure_reason = "KICK_OUT_TARGET_NOT_PERIMETER"
+	var prior_semantic: Dictionary = receipt.get("semantic_result", {})
+	if failure_reason.is_empty():
+		for prior_evidence_value in prior_semantic.get("evidence", []):
+			var prior_evidence: Dictionary = prior_evidence_value
+			if String(prior_evidence.get("event_type", "")) == "PASS_RELEASED" \
+			and not String(prior_evidence.get("pass_id", "")).is_empty() \
+			and String(prior_evidence.get("pass_id", "")) != pass_id:
+				failure_reason = "PASS_ID_MISMATCH"
+				break
+	if failure_reason.is_empty() \
+	and String(prior_semantic.get("semantic_status", "")) == "MISMATCHED":
+		failure_reason = String(prior_semantic.get("semantic_failure_reason", ""))
+	var fields := {
+		"semantic_endpoint": "PASS_CAUGHT" if read_class == "TRANSFER" else (
+			"TRANSFER_CREATED" if read_class == "ATTACK" else "POSSESSION_RESET"
+		),
+		"semantic_class_observed": "TRANSFER",
+		"possession_survived": failure_reason.is_empty(),
+		"creation_source": String(context.get("creation_source", "")),
+		"branch": {
+			"parent_decision_id": receipt.get("decision_reference", {}).get("decision_id", ""),
+			"parent_receipt_id": receipt_id,
+			"branch_tick": event.get("tick"),
+			"branch_reason": "Authoritative pass catch.",
+			"creation_source": context.get("creation_source", ""),
+			"action_number": context.get("action_number"),
+			"possession_id": context.get("possession_id", event.get("possession_id", "")),
+			"pass_id": pass_id,
+			"intended_receiver_id": intended_receiver,
+			"actual_receiver_id": actual_receiver,
+		},
+	}
+	if failure_reason.is_empty():
+		if read_class == "TRANSFER":
+			fields["semantic_status"] = "MATCHED"
+			fields["semantic_match"] = true
+			fields["execution_matched"] = true
+		elif read_class == "ATTACK":
+			fields["semantic_status"] = "MATCHED"
+			fields["semantic_match"] = true
+			fields["execution_matched"] = true
+	elif failure_reason in ["PASS_ID_MISMATCH", "RECEIVER_MISMATCH", "POSSESSION_CHANGED_BEFORE_CATCH"]:
+		fields["semantic_status"] = "MISMATCHED"
+		fields["semantic_match"] = false
+		fields["execution_matched"] = false
+		fields["semantic_failure_reason"] = failure_reason
+		fields["transfer_failure_state"] = failure_reason
+	_record_semantic_event(receipt_id, event, "PASS_CAUGHT", fields, {
+		"pass_id": pass_id,
+		"target_id": actual_receiver,
+	})
+	_semantic_receipt_by_pass_id.erase(pass_id)
+	_semantic_closed_pass_ids[pass_id] = "CAUGHT"
+	if failure_reason.is_empty():
+		_propagate_semantic_transfer_catch(receipt_id, event)
+
+
+func _observe_semantic_pass_failure(receipt_id: String, event: Dictionary) -> void:
+	var context: Dictionary = event.get("context", {})
+	var pass_id := String(context.get("pass_id", ""))
+	var detail := String(event.get("detail", ""))
+	var failure_reason := "PASS_CANCELED" if detail == "CANCELED" else (
+		"PASS_INTERCEPTED" if detail == "INTERCEPTED" or String(event.get("kind", "")) == "STEAL"
+		else "BAD_PASS_TURNOVER"
+	)
+	var next_status := "CANCELED" if failure_reason == "PASS_CANCELED" else "FAILED"
+	_record_semantic_event(receipt_id, event, failure_reason, {
+		"semantic_status": next_status,
+		"semantic_endpoint": "TURNOVER_CREATED" if next_status == "FAILED" else "PASS_RELEASED",
+		"semantic_class_observed": "TERMINAL_POSSESSION" if next_status == "FAILED" else "TRANSFER",
+		"semantic_match": false,
+		"execution_matched": false,
+		"possession_ended": next_status == "FAILED",
+		"semantic_failure_reason": failure_reason,
+		"transfer_failure_state": failure_reason,
+	}, {
+		"pass_id": pass_id,
+		"target_id": event.get("actor_id", ""),
+	})
+	_semantic_receipt_by_pass_id.erase(pass_id)
+	if not pass_id.is_empty():
+		_semantic_closed_pass_ids[pass_id] = failure_reason
+
+
+func _observe_semantic_shot_release(receipt_id: String, event: Dictionary) -> void:
+	var context: Dictionary = event.get("context", {})
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	var identity: Dictionary = receipt.get("identity", {})
+	var read := String(receipt.get("decision_reference", {}).get("selected_read", ""))
+	var read_class := String(receipt.get("decision_reference", {}).get("selected_read_class", ""))
+	var decision_id := String(receipt.get("decision_reference", {}).get("decision_id", ""))
+	var shot_id := String(context.get("shot_id", ""))
+	var source := String(context.get("proposal_creation_source", event.get("creation_source", "")))
+	var action_id := _active_receipt_action_id()
+	if action_id.is_empty() and source == "PUTBACK":
+		var putback_event: Dictionary = event.duplicate(true)
+		putback_event["action_id"] = ""
+		_record_semantic_event(receipt_id, putback_event, "PUTBACK_SHOT_RELEASED", {
+			"shot_after_offensive_rebound": true,
+			"shot_action_number": event.get("action_number", telemetry_action_number),
+			"creation_source": source,
+			"branch": {
+				"parent_receipt_id": receipt_id,
+				"branch_tick": event.get("tick"),
+				"branch_reason": "Putback shot followed an authoritative offensive rebound.",
+				"creation_source": source,
+				"action_number": event.get("action_number", telemetry_action_number),
+				"possession_id": event.get("possession_id", ""),
+				"shot_id": shot_id,
+			},
+		}, {"shot_id": shot_id})
+		return
+	var same_possession := String(event.get("possession_id", "")) \
+		== String(identity.get("possession_id", {}).get("value", ""))
+	var same_action := action_id == String(identity.get("action_id", {}).get("value", ""))
+	var handler_id := String(identity.get("handler_id", {}).get("value", ""))
+	var actor_matches := String(event.get("actor_id", "")) == handler_id
+	var matched := same_possession and same_action and not shot_id.is_empty() and actor_matches
+	var endpoint := "SHOT_RELEASED"
+	var observed_class := "TERMINAL_ATTEMPT"
+	var semantic_status := "MATCHED"
+	var failure_reason := ""
+	if read == "CATCH_AND_SHOOT":
+		matched = matched \
+			and String(receipt.get("decision_reference", {}).get("mapped_legacy_decision", "")) \
+				== "SHOOT_DECISION_REQUESTED" \
+			and int(context.get("shot_value", 0)) == 3
+		if not matched:
+			failure_reason = "CATCH_AND_SHOOT_RELEASE_IDENTITY_OR_MAPPING_MISMATCH"
+	elif read == "PULL_UP":
+		matched = matched \
+			and String(receipt.get("decision_reference", {}).get("mapped_legacy_decision", "")) == "PULL_UP" \
+			and String(event.get("detail", "")).to_lower().contains("pull_up")
+		if not matched:
+			failure_reason = "PULL_UP_RELEASE_NOT_PROVEN"
+	elif read == "RIM_FINISH":
+		matched = matched and source == "DRIVE_FINISH"
+		if matched:
+			endpoint = "RIM_FINISH_CREATED"
+		if not matched:
+			failure_reason = "RIM_FINISH_DID_NOT_REACH_DRIVE_FINISH_RELEASE"
+	elif read_class == "ATTACK":
+		if source == "DRIVE_FINISH":
+			endpoint = "RIM_FINISH_CREATED"
+		elif String(event.get("detail", "")).to_lower().contains("pull_up"):
+			endpoint = "PULL_UP_CREATED"
+		else:
+			endpoint = "SHOT_RELEASED"
+		observed_class = "TERMINAL_ATTEMPT"
+	elif read_class == "RESET":
+		matched = false
+		semantic_status = "MISMATCHED"
+		failure_reason = "RESET_TERMINATED_BY_SHOT"
+	if not matched and failure_reason.is_empty():
+		semantic_status = "MISMATCHED"
+		failure_reason = "SHOT_RELEASE_IDENTITY_MISMATCH"
+	var parent_receipt_id := String(
+		_semantic_parent_receipt_by_receipt_id.get(receipt_id, "")
+	)
+	var parent_read := ""
+	var after_transfer := false
+	var after_attack := read_class == "ATTACK"
+	var after_reset := read_class == "RESET"
+	if not parent_receipt_id.is_empty():
+		var parent_receipt := execution_receipts.get_receipt(parent_receipt_id)
+		parent_read = String(parent_receipt.get("decision_reference", {}).get("selected_read", ""))
+		var parent_class := String(parent_receipt.get("decision_reference", {}).get("selected_read_class", ""))
+		after_transfer = parent_class == "TRANSFER"
+		after_attack = after_attack or parent_class == "ATTACK"
+		after_reset = after_reset or parent_class == "RESET"
+	var after_rebound := _semantic_rebound_receipt_by_possession.has(
+		String(event.get("possession_id", ""))
+	)
+	if after_rebound:
+		_semantic_rebound_receipt_by_possession.erase(String(event.get("possession_id", "")))
+	_semantic_receipt_by_shot_id[shot_id] = receipt_id
+	var fields := {
+		"semantic_status": semantic_status,
+		"semantic_endpoint": endpoint,
+		"semantic_class_observed": observed_class,
+		"semantic_match": matched,
+		"execution_matched": matched,
+		"terminal_attempt_observed": true,
+		"semantic_failure_reason": failure_reason,
+		"shot_origin_decision_id": decision_id,
+		"shot_parent_read": parent_read if not parent_read.is_empty() else read,
+		"shot_action_number": event.get("action_number", telemetry_action_number),
+		"shot_after_transfer": after_transfer,
+		"shot_after_attack": after_attack,
+		"shot_after_reset": after_reset,
+		"shot_after_offensive_rebound": after_rebound,
+		"creation_source": source,
+		"parent_creation_source": String(
+			execution_receipts.get_receipt(parent_receipt_id)
+				.get("semantic_result", {}).get("creation_source", "")
+		) if not parent_receipt_id.is_empty() else "",
+		"branch": {
+			"parent_decision_id": decision_id,
+			"parent_receipt_id": receipt_id,
+			"branch_tick": event.get("tick"),
+			"branch_reason": "Authoritative shot release.",
+			"creation_source": source,
+			"action_id": action_id,
+			"action_number": event.get("action_number", telemetry_action_number),
+			"possession_id": event.get("possession_id", ""),
+			"shot_id": shot_id,
+		},
+	}
+	_record_semantic_event(receipt_id, event, "SHOT_RELEASED", fields, {
+		"shot_id": shot_id,
+		"action_id": action_id,
+	})
+	if matched:
+		_propagate_semantic_shot_branch(receipt_id, event, endpoint, source)
+
+
+func _observe_semantic_shot_resolution(receipt_id: String, event: Dictionary) -> void:
+	var context: Dictionary = event.get("context", {})
+	var outcome: Dictionary = context.get("outcome", {}) \
+		if context.get("outcome", {}) is Dictionary else {}
+	var made := String(event.get("kind", "")) == "SHOT_MADE"
+	var fields := {
+		"semantic_endpoint": "SHOT_RESOLVED",
+		"terminal_attempt_observed": true,
+		"basketball_success": bool(outcome.get("made", made))
+			if not bool(outcome.get("fouled", false)) else null,
+		"creation_source": String(outcome.get("creation_source", "")),
+	}
+	_record_semantic_event(receipt_id, event, "SHOT_RESOLVED", fields, {
+		"shot_id": context.get("shot_id", ""),
+		"shot_outcome": "MADE" if made else "MISSED",
+		"score_delta": outcome.get("score_delta"),
+		"creation_source": outcome.get("creation_source", ""),
+	})
+	_semantic_receipt_by_shot_id.erase(String(context.get("shot_id", "")))
+
+
+func _observe_semantic_turnover(receipt_id: String, event: Dictionary) -> void:
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	var read_class := String(receipt.get("decision_reference", {}).get("selected_read_class", ""))
+	var semantic: Dictionary = receipt.get("semantic_result", {})
+	var matched := read_class == "ATTACK" \
+		and String(semantic.get("semantic_endpoint", "")) == "DRIVE_STARTED"
+	var fields := {
+		"semantic_status": "MATCHED" if matched else "MISMATCHED",
+		"semantic_endpoint": "TURNOVER_CREATED",
+		"semantic_class_observed": "TERMINAL_POSSESSION",
+		"semantic_match": matched,
+		"execution_matched": matched,
+		"basketball_success": false,
+		"possession_ended": true,
+		"possession_survived": false,
+		"continuation_observed": false,
+	}
+	if not matched:
+		fields["semantic_failure_reason"] = "TURNOVER_BEFORE_EXPECTED_ENDPOINT"
+	_record_semantic_event(receipt_id, event, "TURNOVER_CREATED", fields)
+
+
+func _close_semantic_observation(receipt_id: String, reason: String) -> void:
+	var close_error := execution_receipts.close_observation(receipt_id, tick_index, reason)
+	if not close_error.is_empty():
+		push_error("Semantic observation window could not close: " + close_error)
+		return
+	if not semantic_observation_enabled:
+		return
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	var semantic: Dictionary = receipt.get("semantic_result", {})
+	if String(receipt.get("decision_reference", {}).get("selected_read_class", "")) != "ATTACK" \
+	or String(semantic.get("semantic_endpoint", "")) != "DRIVE_STARTED" \
+	or bool(semantic.get("terminal_attempt_observed", false)) \
+	or bool(semantic.get("possession_ended", false)):
+		return
+	var close_event := {
+		"kind": "OBSERVATION_WINDOW_CLOSED",
+		"sequence": _event_sequence,
+		"tick": tick_index,
+		"possession_id": String(receipt.get("identity", {}).get(
+			"possession_id", {}
+		).get("value", "")),
+		"action_id": String(receipt.get("identity", {}).get(
+			"action_id", {}
+		).get("value", "")),
+		"context": {"reason": reason},
+	}
+	_record_semantic_event(receipt_id, close_event, "STALLED", {
+		"semantic_status": "UNRESOLVED",
+		"semantic_endpoint": "STALLED",
+		"semantic_class_observed": "ATTACK",
+		"semantic_match": null,
+		"execution_matched": true,
+		"continuation_observed": false,
+		"new_decision_boundary_observed": false,
+		"semantic_failure_reason": "",
+	})
+
+
+func _observe_semantic_parent_branch(
+	parent_receipt_id: String, child_receipt_id: String, event: Dictionary
+) -> void:
+	var child_id := child_receipt_id
+	var parent_id := parent_receipt_id
+	var depth := 0
+	while not parent_id.is_empty() and depth < 16:
+		var parent := execution_receipts.get_receipt(parent_id)
+		var child := execution_receipts.get_receipt(child_id)
+		if parent.is_empty() or child.is_empty():
+			return
+		var parent_possession := String(
+			parent.get("identity", {}).get("possession_id", {}).get("value", "")
+		)
+		var child_possession := String(
+			child.get("identity", {}).get("possession_id", {}).get("value", "")
+		)
+		if parent_possession != child_possession or parent_possession.is_empty():
+			return
+		var parent_semantic: Dictionary = parent.get("semantic_result", {})
+		var parent_class := String(parent.get("decision_reference", {}).get("selected_read_class", ""))
+		var parent_read := String(parent.get("decision_reference", {}).get("selected_read", ""))
+		var child_class := String(child.get("decision_reference", {}).get("selected_read_class", ""))
+		var endpoint := String(parent_semantic.get("semantic_endpoint", ""))
+		var fields := {}
+		var branch: Dictionary = parent_semantic.get("branch", {}).duplicate(true) \
+			if parent_semantic.get("branch", {}) is Dictionary else {}
+		branch.merge({
+			"parent_decision_id": parent.get("decision_reference", {}).get("decision_id", ""),
+			"parent_receipt_id": parent_id,
+			"child_decision_id": child.get("decision_reference", {}).get("decision_id", ""),
+			"child_receipt_id": child_id,
+			"branch_tick": event.get("tick"),
+			"branch_reason": "Same-possession child decision boundary observed.",
+			"action_number": child.get("identity", {}).get("action_number", {}).get("value"),
+			"possession_id": child_possession,
+			"parent_creation_source": parent_semantic.get("creation_source", ""),
+			"child_creation_source": child.get("decision_reference", {}).get(
+				"decision_context", {}
+			).get("creation_source", ""),
+		}, true)
+		if not bool(parent_semantic.get("terminal_attempt_observed", false)) \
+		and not bool(parent_semantic.get("possession_ended", false)):
+			if parent_class == "TRANSFER" and endpoint == "PASS_CAUGHT":
+				fields = {
+					"semantic_status": "MATCHED",
+					"semantic_endpoint": "RECEIVER_DECISION",
+					"semantic_class_observed": "TRANSFER",
+					"semantic_match": true,
+					"execution_matched": true,
+					"continuation_observed": true,
+					"new_decision_boundary_observed": true,
+					"possession_survived": true,
+					"semantic_failure_reason": "",
+				}
+			elif parent_class == "RESET" and endpoint == "SECONDARY_ACTION_STARTED":
+				fields = {
+					"semantic_status": "MATCHED",
+					"semantic_endpoint": "NEW_DECISION_BOUNDARY",
+					"semantic_class_observed": "RESET",
+					"semantic_match": true,
+					"execution_matched": true,
+					"continuation_observed": true,
+					"new_decision_boundary_observed": true,
+					"possession_survived": true,
+					"semantic_failure_reason": "",
+				}
+			elif parent_class == "RESET" and endpoint == "POSSESSION_RESET":
+				var parent_action_id := String(
+					parent.get("identity", {}).get("action_id", {}).get("value", "")
+				)
+				var child_action_id := String(
+					child.get("identity", {}).get("action_id", {}).get("value", "")
+				)
+				if parent_read == "START_SECONDARY_ACTION" and parent_action_id == child_action_id:
+					fields = {
+						"semantic_status": "UNPROVEN",
+						"semantic_endpoint": "NEW_DECISION_BOUNDARY",
+						"semantic_class_observed": "RESET",
+						"semantic_match": null,
+						"execution_matched": false,
+						"continuation_observed": true,
+						"new_decision_boundary_observed": true,
+						"possession_survived": true,
+						"semantic_failure_reason": "SECONDARY_ACTION_NOT_STARTED",
+					}
+				else:
+					fields = {
+						"semantic_status": "MATCHED",
+						"semantic_endpoint": "NEW_DECISION_BOUNDARY",
+						"semantic_class_observed": "RESET",
+						"semantic_match": true,
+						"execution_matched": true,
+						"continuation_observed": true,
+						"new_decision_boundary_observed": true,
+						"possession_survived": true,
+						"semantic_failure_reason": "",
+					}
+			elif parent_class == "ATTACK" and endpoint == "TRANSFER_CREATED" \
+			and child_class == "TRANSFER" \
+			and bool(child.get("semantic_result", {}).get("continuation_observed", false)):
+				fields = {
+					"semantic_status": "MATCHED",
+					"semantic_class_observed": "TRANSFER",
+					"semantic_match": true,
+					"execution_matched": true,
+					"continuation_observed": true,
+					"new_decision_boundary_observed": true,
+					"possession_survived": true,
+					"semantic_failure_reason": "",
+				}
+			elif parent_class == "ATTACK" and endpoint == "DRIVE_STARTED" \
+			and child_class == "TRANSFER":
+				fields = {
+					"semantic_status": "UNRESOLVED",
+					"semantic_endpoint": "TRANSFER_CREATED",
+					"semantic_class_observed": "TRANSFER",
+					"semantic_match": null,
+					"branch": branch,
+				}
+			elif parent_class == "ATTACK" and endpoint == "DRIVE_STARTED" \
+			and child_class == "RESET":
+				fields = {
+					"semantic_status": "UNRESOLVED",
+					"semantic_endpoint": "RESET_CREATED",
+					"semantic_class_observed": "RESET",
+					"semantic_match": null,
+					"branch": branch,
+				}
+			elif parent_class == "ATTACK" and endpoint == "RESET_CREATED" \
+			and child_class == "RESET" \
+			and bool(child.get("semantic_result", {}).get("continuation_observed", false)):
+				fields = {
+					"semantic_status": "MATCHED",
+					"semantic_class_observed": "RESET",
+					"semantic_match": true,
+					"execution_matched": true,
+					"continuation_observed": true,
+					"new_decision_boundary_observed": true,
+					"possession_survived": true,
+					"semantic_failure_reason": "",
+				}
+		if not fields.is_empty():
+			fields["branch"] = branch
+			_record_semantic_event(parent_id, event, "CHILD_DECISION_BOUNDARY", fields, {
+				"child_receipt_id": child_id,
+				"child_decision_id": child.get("decision_reference", {}).get("decision_id", ""),
+			})
+		child_id = parent_id
+		parent_id = String(_semantic_parent_receipt_by_receipt_id.get(child_id, ""))
+		depth += 1
+
+
+func _record_semantic_parent_transfer_branch(
+	parent_receipt_id: String, child_receipt_id: String, event: Dictionary
+) -> void:
+	var child := execution_receipts.get_receipt(child_receipt_id)
+	var current_parent_id := parent_receipt_id
+	var depth := 0
+	while not current_parent_id.is_empty() and depth < 16:
+		var parent := execution_receipts.get_receipt(current_parent_id)
+		if parent.is_empty() or child.is_empty():
+			return
+		var parent_class := String(parent.get("decision_reference", {}).get("selected_read_class", ""))
+		var parent_semantic: Dictionary = parent.get("semantic_result", {})
+		var endpoint := String(parent_semantic.get("semantic_endpoint", ""))
+		if parent_class == "ATTACK" and endpoint in ["DRIVE_STARTED", "TRANSFER_CREATED"]:
+			var branch: Dictionary = parent_semantic.get("branch", {}).duplicate(true) \
+				if parent_semantic.get("branch", {}) is Dictionary else {}
+			branch.merge({
+				"parent_decision_id": parent.get("decision_reference", {}).get("decision_id", ""),
+				"parent_receipt_id": current_parent_id,
+				"child_decision_id": child.get("decision_reference", {}).get("decision_id", ""),
+				"child_receipt_id": child_receipt_id,
+				"branch_tick": event.get("tick"),
+				"branch_reason": "Attack branch selected a live transfer.",
+				"creation_source": event.get("creation_source", ""),
+				"action_number": event.get("action_number"),
+				"possession_id": event.get("possession_id", ""),
+				"pass_id": event.get("context", {}).get("pass_id", ""),
+				"intended_receiver_id": event.get("context", {}).get("intended_receiver_id", ""),
+			}, true)
+			_record_semantic_event(current_parent_id, event, "TRANSFER_CREATED", {
+				"semantic_status": "UNRESOLVED",
+				"semantic_endpoint": "TRANSFER_CREATED",
+				"semantic_class_observed": "TRANSFER",
+				"semantic_match": null,
+				"branch": branch,
+			}, {
+				"child_receipt_id": child_receipt_id,
+				"pass_id": event.get("context", {}).get("pass_id", ""),
+			})
+		child = parent
+		current_parent_id = String(_semantic_parent_receipt_by_receipt_id.get(
+			String(child.get("receipt_id", "")), ""
+		))
+		depth += 1
+
+
+func _propagate_semantic_transfer_catch(receipt_id: String, event: Dictionary) -> void:
+	var child_id := receipt_id
+	var parent_id := String(_semantic_parent_receipt_by_receipt_id.get(child_id, ""))
+	var depth := 0
+	while not parent_id.is_empty() and depth < 16:
+		var parent := execution_receipts.get_receipt(parent_id)
+		if parent.is_empty():
+			return
+		var parent_class := String(parent.get("decision_reference", {}).get("selected_read_class", ""))
+		var endpoint := String(parent.get("semantic_result", {}).get("semantic_endpoint", ""))
+		if parent_class == "ATTACK" and endpoint == "TRANSFER_CREATED":
+			_record_semantic_event(parent_id, event, "TRANSFER_CAUGHT", {
+				"semantic_status": "MATCHED",
+				"semantic_endpoint": "TRANSFER_CREATED",
+				"semantic_class_observed": "TRANSFER",
+				"semantic_match": true,
+				"execution_matched": true,
+				"possession_survived": true,
+				"semantic_failure_reason": "",
+			}, {"child_receipt_id": child_id})
+		child_id = parent_id
+		parent_id = String(_semantic_parent_receipt_by_receipt_id.get(child_id, ""))
+		depth += 1
+
+
+func _propagate_semantic_shot_branch(
+	receipt_id: String, event: Dictionary, endpoint: String, creation_source: String
+) -> void:
+	var child_id := receipt_id
+	var parent_id := String(_semantic_parent_receipt_by_receipt_id.get(child_id, ""))
+	var depth := 0
+	while not parent_id.is_empty() and depth < 16:
+		var parent := execution_receipts.get_receipt(parent_id)
+		if parent.is_empty():
+			return
+		var child_receipt := execution_receipts.get_receipt(child_id)
+		var child_semantic: Dictionary = child_receipt.get("semantic_result", {})
+		var parent_class := String(parent.get("decision_reference", {}).get("selected_read_class", ""))
+		if parent_class in ["ATTACK", "TRANSFER", "RESET"]:
+			var parent_semantic: Dictionary = parent.get("semantic_result", {})
+			var parent_branch: Dictionary = parent_semantic.get("branch", {}).duplicate(true) \
+				if parent_semantic.get("branch", {}) is Dictionary else {}
+			parent_branch.merge({
+				"parent_decision_id": parent.get("decision_reference", {}).get("decision_id", ""),
+				"parent_receipt_id": parent_id,
+				"child_decision_id": child_receipt.get("decision_reference", {}).get("decision_id", ""),
+				"child_receipt_id": child_id,
+				"branch_tick": event.get("tick"),
+				"branch_reason": "Downstream shot release with explicit receipt ancestry.",
+				"creation_source": creation_source,
+				"action_number": event.get("action_number"),
+				"possession_id": event.get("possession_id", ""),
+				"shot_id": event.get("context", {}).get("shot_id", ""),
+			}, true)
+			_record_semantic_event(parent_id, event, endpoint, {
+				"semantic_status": "MATCHED",
+				"semantic_endpoint": endpoint,
+				"semantic_class_observed": "TERMINAL_ATTEMPT",
+				"semantic_match": true,
+				"execution_matched": true,
+				"terminal_attempt_observed": true,
+				"shot_origin_decision_id": child_receipt.get("decision_reference", {}).get("decision_id", ""),
+				"shot_parent_read": String(
+					parent.get("decision_reference", {}).get("selected_read", "")
+				),
+				"shot_action_number": event.get("action_number", telemetry_action_number),
+				"shot_after_transfer": parent_class == "TRANSFER"
+					or bool(child_semantic.get("shot_after_transfer", false)),
+				"shot_after_attack": parent_class == "ATTACK"
+					or bool(child_semantic.get("shot_after_attack", false)),
+				"shot_after_reset": parent_class == "RESET"
+					or bool(child_semantic.get("shot_after_reset", false)),
+				"creation_source": creation_source,
+				"parent_creation_source": String(parent_semantic.get("creation_source", "")),
+				"branch": parent_branch,
+			}, {"child_receipt_id": child_id, "shot_id": event.get("context", {}).get("shot_id", "")})
+		child_id = parent_id
+		parent_id = String(_semantic_parent_receipt_by_receipt_id.get(child_id, ""))
+		depth += 1
+
+
+func _record_semantic_event(
+	receipt_id: String, source_event: Dictionary, semantic_event_type: String,
+	result_fields: Dictionary = {}, extra_evidence: Dictionary = {},
+	derive_event_id_for_link: bool = false
+) -> void:
+	if not semantic_observation_enabled or receipt_id.is_empty():
+		return
+	var receipt := execution_receipts.get_receipt(receipt_id)
+	if receipt.is_empty():
+		return
+	var context: Dictionary = source_event.get("context", {}).duplicate(true) \
+		if source_event.get("context", {}) is Dictionary else {}
+	var identity: Dictionary = receipt.get("identity", {})
+	var action_id := String(source_event.get(
+		"action_id", identity.get("action_id", {}).get("value", "")
+	))
+	var event_sequence = source_event.get(
+		"sequence", source_event.get("source_event_id", _event_sequence)
+	)
+	var linked_child_event := derive_event_id_for_link \
+		or not String(extra_evidence.get("child_receipt_id", "")).is_empty()
+	var semantic_source_event_id = event_sequence
+	var source_event_provenance := (
+		"OBSERVED" if String(source_event.get("kind", "")) == "DECISION" else "AUTHORITATIVE"
+	)
+	if linked_child_event:
+		semantic_source_event_id = "semantic-link:%s:%s:%s" % [
+			receipt_id, semantic_event_type, str(event_sequence),
+		]
+		source_event_provenance = "DERIVED"
+	var creation_source := String(source_event.get("creation_source", ""))
+	if creation_source.is_empty():
+		creation_source = String(context.get(
+			"proposal_creation_source", context.get("creation_source", "")
+		))
+	var evidence := {
+		"game_event_kind": source_event.get("kind", semantic_event_type),
+		"detail": source_event.get("detail", ""),
+		"event_context": context,
+		"selected_read": receipt.get("decision_reference", {}).get("selected_read", ""),
+		"selected_read_class": receipt.get("decision_reference", {}).get("selected_read_class", ""),
+		"action_phase": String(
+			team_controllers.get(possession_team_code).active_team_action.phase
+		) if team_controllers.get(possession_team_code) != null \
+			and team_controllers.get(possession_team_code).active_team_action != null else "",
+		"ball_owner_id": ball.owner_id,
+		"ball_state": ball.state,
+		"game_seed": context.get("game_seed", real_time_seed),
+		"authoritative_source_event_id": event_sequence,
+	}
+	evidence.merge(extra_evidence, true)
+	var observation := {
+		"event_type": semantic_event_type,
+		"source_system": "RealTimeCourtWorld",
+		"source_event_id": semantic_source_event_id,
+		"authoritative_source_event_id": event_sequence,
+		"source_event_id_provenance": source_event_provenance,
+		"ordering_marker": source_event.get("sequence", event_sequence),
+		"tick": source_event.get("tick", tick_index),
+		"actor_id": extra_evidence.get("actor_id", source_event.get("actor_id", "")),
+		"target_id": extra_evidence.get("target_id", context.get(
+			"intended_receiver_id", context.get("receiver_id", "")
+		)),
+		"pass_id": extra_evidence.get("pass_id", context.get("pass_id", "")),
+		"shot_id": extra_evidence.get("shot_id", context.get("shot_id", "")),
+		"possession_id": source_event.get("possession_id", possession_id),
+		"action_id": action_id,
+		"action_number": source_event.get("action_number", telemetry_action_number),
+		"creation_source": creation_source,
+		"provenance": source_event_provenance,
+		"evidence": evidence,
+	}
+	observation.merge(result_fields, true)
+	var error := execution_receipts.record_semantic_observation(receipt_id, observation)
+	if not error.is_empty() and error != "DUPLICATE":
+		push_error("Semantic receipt observation was rejected: %s (%s)" % [receipt_id, error])
+
+
+func _active_receipt_action_id() -> String:
+	var offense = team_controllers.get(possession_team_code)
+	var action = offense.active_team_action if offense != null else null
+	return String(action.action_id) if action != null else ""
 
 
 func _check_ball_invariant() -> void:

@@ -1,15 +1,8 @@
 extends Node
 
 const Factory = preload("res://game/presentation/sandbox_game_factory.gd")
+const Agent = preload("res://game/realtime/real_time_player_agent.gd")
 const REPORT_PATH := "user://phase8e6r_rating_coverage.json"
-const RATING_KEYS := [
-	"shot-3pt", "mid-range-shot", "close-shot", "layup", "speed-with-ball",
-	"ball-handle", "pass-accuracy", "hands", "post-control", "offensive-rebound",
-	"defensive-rebound", "draw-foul", "block", "speed", "strength",
-	"standing-dunk", "post-hook",
-]
-
-
 func _ready() -> void:
 	call_deferred("_run")
 
@@ -46,40 +39,41 @@ func _run() -> void:
 	print("PHASE8E6R_RATING_COVERAGE=" + JSON.stringify({
 		"status": "PASS", "players": report.players.size(),
 		"direct_count": report.direct_count, "fallback_count": report.fallback_count,
-		"fallback_by_rating": report.fallback_by_rating, "path": REPORT_PATH,
+		"derived_count": report.derived_count, "path": REPORT_PATH,
 	}))
 	get_tree().quit(0)
 
 
 func build_report(repository, rosters: Array) -> Dictionary:
 	var report := {
-		"rating_keys": RATING_KEYS.duplicate(), "players": [],
-		"direct_count": 0, "fallback_count": 0, "fallback_by_rating": {},
+		"players": [], "direct_count": 0, "derived_count": 0, "fallback_count": 0,
 	}
-	for key in RATING_KEYS:
-		report.fallback_by_rating[key] = 0
 	for roster in rosters:
 		for entry in roster.entries:
+			var overall = repository.get_rating(entry.stint_key)
 			var attributes = repository.get_attributes(entry.stint_key)
-			var values: Dictionary = attributes.values
+			var agent = Agent.new()
+			agent.configure(
+				entry, roster.pfa_team_code,
+				int(overall.overall) if overall != null else -1,
+				attributes.values if attributes != null else {},
+				Vector2(0.5, 0.5)
+			)
 			var player := {
 				"team": roster.pfa_team_code, "player_id": entry.player_id,
 				"player_name": entry.player_name, "season": entry.season,
 				"nba_team_code": entry.nba_team_code, "stint_key": entry.stint_key,
-				"slot": entry.assigned_slot, "ratings": {}, "fallback_count": 0,
+				"slot": entry.assigned_slot, "rating": agent.get_attribute("shot-3pt", 50),
+				"attribute_source": agent.attribute_source("shot-3pt"),
 			}
-			for key in RATING_KEYS:
-				var direct = values.has(key)
-				player.ratings[key] = {
-					"value": int(values[key]) if direct else 50,
-					"source": "DIRECT" if direct else "FALLBACK",
-					"fallback_reason": "" if direct else "attribute missing from stint",
-				}
-				if direct:
+			var status = String(player.attribute_source.get("status", "fallback"))
+			match status:
+				"direct":
 					report.direct_count += 1
-				else:
+				"derived":
+					report.derived_count += 1
+				_:
 					report.fallback_count += 1
-					report.fallback_by_rating[key] += 1
-					player.fallback_count += 1
+			player["attribute_source"]["status"] = status
 			report.players.append(player)
 	return report
